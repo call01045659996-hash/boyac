@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide class="lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b120a">
+<title>경동건강원</title>
+<style>
+/*
+  이 페이지가 될 수 있었던 세 가지:
+  1) 한지에 먹으로 그린 묵화 — 종이 위 여백.
+  2) 놋쇠 문고리와 나무 현판 — 문을 미는 손끝의 촉감.
+  3) 부평종합시장 탕제원의 하루 — 약탕기 김이 모락모락 오르는 방.
+  고른 것: 3) 탕제원 그 자체. 바탕은 한지 크림(#f3e8cf), 글자는 먹(#2a1c11),
+  황토(#8c4a1a)와 놋쇠(#7a5316), 붉은 낙관(#9c2f1c). 모든 것이 한지 위에 놓이고
+  그림은 병풍처럼 화면 폭을 가로지른다.
+*/
+:root{
+  color-scheme: light;
+  --hanji:#f3e8cf;
+  --hanji-hi:#fbf4e3;
+  --hanji-lo:#eadbb9;
+  --ink:#2a1c11;
+  --ink-soft:#5b4632;
+  --ink-faint:#6f5a42;
+  --ochre:#8c4a1a;
+  --brass:#7a5316;
+  --brass-bright:#e3b158;
+  --wood:#3a2313;
+  --wood-deep:#22150b;
+  --seal:#9c2f1c;
+  --line:#cdb789;
+  --line-soft:#e2d2ac;
+  --card:#fbf4e4;
+  --sheet:#f8f0dc;
+  --sans:Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  --serif:Hahmlet, "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --round:Jua, "Apple SD Gothic Neo", sans-serif;
+}
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html.lock, html.lock body{ overflow:hidden; overscroll-behavior:none; }
+html.sheet-open, html.sheet-open body{ overflow:hidden; }
+body{
+  margin:0; padding:0;
+  font-family:var(--sans);
+  font-size:16px; line-height:1.6;
+  color:var(--ink);
+  background-color:var(--hanji);
+  background-image:
+    radial-gradient(120% 56% at 50% 0%, rgba(255, 247, 222, .8), rgba(255, 247, 222, 0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:no-repeat, repeat;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{ font:inherit; color:inherit; }
+img{ max-width:100%; }
+
+/* ============================================================
+   안쪽 — 탕제원 페이지
+   ============================================================ */
+body[data-view="gate"] #inside{ visibility:hidden; }
+body[data-view="gate"] #inside,
+body[data-view="opening"] #inside,
+body[data-view="closing"] #inside{ pointer-events:none; }
+#inside:focus{ outline:none; }
+
+.topbar{
+  position:sticky; top:0; z-index:30;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:rgba(243, 232, 207, .93);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(150, 120, 70, .35);
+}
+.topbar-inner{
+  max-width:1040px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{ display:flex; align-items:center; gap:8px; min-width:0; }
+.brand-name{
+  font-family:var(--serif); font-weight:700; font-size:18px;
+  letter-spacing:.05em; color:var(--ink); white-space:nowrap;
+}
+.top-actions{ display:flex; align-items:center; gap:7px; flex:none; }
+.tbtn{
+  min-height:44px; padding:0 12px; border-radius:10px;
+  border:1px solid #b99e6d; background:var(--hanji-hi); color:var(--ink);
+  font-family:var(--round); font-size:15px; line-height:1; letter-spacing:.01em;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; white-space:nowrap;
+}
+.tbtn:active{ background:var(--hanji-lo); transform:translateY(1px); }
+@media (max-width:355px){
+  .brand-name{ display:none; }
+  .tbtn{ padding:0 9px; font-size:14px; }
+}
+
+.wrap{ max-width:1040px; margin:0 auto; }
+
+.hero{ padding:22px 18px 4px; }
+.hero-kicker{
+  margin:0 0 8px; font-size:13.5px; font-weight:600; line-height:1.4;
+  color:var(--ochre); letter-spacing:.03em;
+}
+.hero-title{
+  margin:0 0 10px; font-family:var(--serif); font-weight:800;
+  font-size:clamp(25px, 7vw, 34px); line-height:1.28; letter-spacing:-.005em;
+  color:var(--ink); word-break:keep-all;
+}
+.hero-sub{
+  margin:0; font-size:15.5px; line-height:1.65; color:var(--ink-soft);
+  word-break:keep-all;
+}
+
+/* --- 탕제원 파노라마 --- */
+.pano-section{ padding:16px 14px 4px; }
+.pano-frame{
+  position:relative; border-radius:16px; overflow:hidden;
+  border:1px solid #b0935f; background:#23160c;
+  box-shadow:0 12px 26px -14px rgba(60, 36, 12, .55);
+}
+.pano-frame::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5;
+  box-shadow:inset 0 0 0 4px rgba(243, 232, 207, .92), inset 0 0 0 5px rgba(120, 90, 45, .65);
+}
+.pano-scroll{
+  display:flex; overflow-x:auto; overflow-y:hidden;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  overscroll-behavior-x:contain;
+}
+.pano-scroll::-webkit-scrollbar{ display:none; }
+.pano{
+  position:relative; flex:0 0 auto;
+  height:clamp(280px, 52vh, 540px);
+  height:clamp(280px, 52svh, 540px);
+}
+.pano-img{
+  display:block; height:100%; width:auto; max-width:none;
+  pointer-events:none; -webkit-user-drag:none; user-select:none;
+}
+.pano-fade{
+  position:absolute; top:0; bottom:0; width:42px; z-index:3;
+  pointer-events:none; opacity:0; transition:opacity .2s ease;
+}
+.pano-fade.on{ opacity:1; }
+.pano-fade-l{ left:0; background:linear-gradient(to right, rgba(24, 15, 7, .72), rgba(24, 15, 7, 0)); }
+.pano-fade-r{ right:0; background:linear-gradient(to left, rgba(24, 15, 7, .72), rgba(24, 15, 7, 0)); }
+.pano-hint{
+  margin:9px 4px 0; text-align:center; font-size:13.5px; line-height:1.4;
+  color:var(--ink-soft);
+}
+@media (min-width:820px){
+  .pano{ flex:1 1 100%; width:100%; height:auto; }
+  .pano-img{ width:100%; height:auto; }
+  .pano-fade{ display:none; }
+}
+
+/* --- 핀(핫스팟) --- */
+.pin{
+  position:absolute; transform:translate(-50%, -50%);
+  width:52px; height:52px; padding:0; border-radius:50%;
+  border:2px solid rgba(238, 205, 140, .95);
+  background:rgba(41, 26, 14, .86); color:#f3d491;
+  display:grid; place-items:center; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 4px 14px rgba(15, 8, 3, .5);
+  transition:transform .15s ease;
+}
+.pin svg{ width:24px; height:24px; display:block; }
+.pin:active{ transform:translate(-50%, -50%) scale(.93); }
+.pin-ring{
+  position:absolute; inset:-2px; border-radius:50%; pointer-events:none;
+  animation:pinPulse 2.6s ease-out infinite;
+}
+.pin-ring{ box-shadow:0 0 0 0 rgba(243, 197, 111, .55); }
+.pin.p2 .pin-ring{ animation-delay:.5s; }
+.pin.p3 .pin-ring{ animation-delay:1s; }
+.pin.p4 .pin-ring{ animation-delay:1.5s; }
+.pin.p5 .pin-ring{ animation-delay:2s; }
+@keyframes pinPulse{
+  0%{ box-shadow:0 0 0 0 rgba(243, 197, 111, .62); }
+  70%{ box-shadow:0 0 0 17px rgba(243, 197, 111, 0); }
+  100%{ box-shadow:0 0 0 0 rgba(243, 197, 111, 0); }
+}
+.pin-label{
+  position:absolute; top:calc(100% + 7px); left:50%; transform:translateX(-50%);
+  white-space:nowrap; font-family:var(--sans); font-weight:600; font-size:13px; line-height:1;
+  color:#fbf1da; background:rgba(28, 18, 9, .88);
+  border:1px solid rgba(231, 196, 128, .5); padding:5px 9px; border-radius:999px;
+  letter-spacing:.01em;
+}
+.pin.label-top .pin-label{ top:auto; bottom:calc(100% + 7px); }
+@media (min-width:820px){
+  .pin{ width:58px; height:58px; }
+  .pin svg{ width:26px; height:26px; }
+  .pin-label{ font-size:14px; padding:6px 10px; }
+}
+
+/* --- 공간 카드 --- */
+.spaces{ padding:24px 14px 6px; }
+.sec-head{ margin:0 4px 12px; }
+.sec-head h2{
+  margin:0 0 4px; font-family:var(--serif); font-weight:700; font-size:21px;
+  letter-spacing:.02em; color:var(--ink);
+}
+.sec-head p{ margin:0; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+.space-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+.space-card{
+  position:relative; text-align:left;
+  display:flex; flex-direction:column; gap:5px;
+  min-height:112px; padding:13px 13px 12px;
+  border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, .7), 0 5px 12px -8px rgba(60, 36, 12, .45);
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:background .15s ease, transform .15s ease;
+}
+.space-card:active{ transform:translateY(1px); background:#f4e9d0; }
+.space-card:last-child{ grid-column:1 / -1; }
+.card-head{ display:flex; align-items:center; gap:7px; }
+.card-ico{ display:inline-flex; color:var(--ochre); flex:none; }
+.card-ico svg{ width:21px; height:21px; display:block; }
+.card-dest{
+  font-family:var(--round); font-size:13.5px; line-height:1.2;
+  color:var(--ochre); letter-spacing:.02em;
+}
+.card-go{ margin-left:auto; display:inline-flex; color:#9b7c46; }
+.card-go svg{ width:16px; height:16px; display:block; }
+.card-name{
+  font-family:var(--serif); font-weight:700; font-size:19px; line-height:1.3;
+  letter-spacing:.01em; color:var(--ink);
+}
+.card-desc{
+  font-size:13.5px; line-height:1.45; color:var(--ink-soft);
+  word-break:keep-all; padding-right:6px;
+}
+@media (min-width:820px){
+  .space-grid{ grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .space-card:last-child{ grid-column:auto; }
+  .space-card{ min-height:124px; }
+}
+
+/* --- 꼬리말 --- */
+.foot{
+  margin-top:28px;
+  padding:22px 18px calc(32px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(150, 120, 70, .45);
+  display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;
+}
+.foot-brand{
+  margin:0; font-family:var(--serif); font-weight:700; font-size:17px;
+  letter-spacing:.05em; color:var(--ink);
+}
+.foot-addr{ margin:0; font-size:14.5px; color:var(--ink-soft); }
+.foot-tel{ margin:0; font-size:15px; color:var(--ink-soft); }
+.foot-tel a{
+  color:var(--ochre); font-weight:700;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.foot-actions{
+  display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; justify-content:center;
+}
+.ghost{
+  min-height:44px; padding:0 14px; border-radius:10px;
+  border:1px solid #b99e6d; background:var(--hanji-hi); color:var(--ink);
+  font-family:var(--round); font-size:15px; line-height:1; letter-spacing:.01em;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.ghost:active{ background:var(--hanji-lo); transform:translateY(1px); }
+.foot-note{ margin:8px 0 0; font-size:13px; line-height:1.5; color:var(--ink-faint); }
+
+/* ============================================================
+   대문 — 옛 한옥 대문 화면
+   ============================================================ */
+#gate{
+  position:fixed; inset:0; z-index:40; display:none; overflow:hidden;
+  background:#1b120a;
+  -webkit-user-select:none; user-select:none;
+}
+body[data-view="gate"] #gate,
+body[data-view="opening"] #gate,
+body[data-view="closing"] #gate{ display:block; }
+
+.gate-backdrop{
+  position:absolute; inset:-40px;
+  background:url(IMG_3529.jpeg) center 62% / cover no-repeat;
+  filter:blur(26px) brightness(.4) saturate(.9);
+  transform:scale(1.06);
+  opacity:1;
+}
+.gate-scene{
+  position:absolute; left:0; top:0; width:100%; height:100%;
+  overflow:visible;
+}
+.gate-peek{
+  position:absolute; inset:0; z-index:1; overflow:hidden;
+  background:#2a1a0d; opacity:1;
+}
+.gate-peek img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:38% 50%;
+  transform:scale(1); transition:transform 1.6s ease-out;
+  filter:brightness(1.05) saturate(1.04);
+}
+.gate-frame{ position:absolute; inset:0; z-index:3; }
+.gf{ position:absolute; overflow:hidden; }
+.gf i{
+  position:absolute; inset:0; display:block;
+  background-image:url(IMG_3529.jpeg);
+  background-repeat:no-repeat;
+}
+.door-stage{
+  position:absolute; inset:0; z-index:4; pointer-events:none;
+  perspective:1400px; perspective-origin:50% 45%;
+}
+.door-leaf{
+  position:absolute;
+  background-image:url(IMG_3529.jpeg);
+  background-repeat:no-repeat;
+  will-change:transform;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  box-shadow:inset 0 0 0 1px rgba(20, 10, 4, .22);
+  transition:transform 1.0s cubic-bezier(.62, .04, .26, 1);
+}
+#doorLeafL{ transform-origin:left center; transform:rotateY(0deg); }
+#doorLeafR{ transform-origin:right center; transform:rotateY(0deg); }
+.door-leaf::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to bottom, rgba(0, 0, 0, .1), rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, .16));
+}
+.gate-vignette{
+  position:absolute; inset:0; z-index:5; pointer-events:none; opacity:1;
+  background:
+    linear-gradient(to bottom, rgba(24, 14, 6, .46), rgba(24, 14, 6, 0) 20%, rgba(24, 14, 6, 0) 78%, rgba(24, 14, 6, .52)),
+    radial-gradient(120% 92% at 50% 45%, rgba(24, 14, 6, 0) 56%, rgba(24, 14, 6, .34) 100%);
+}
+.plaque{
+  position:absolute; left:36.8%; top:41.5%; width:27.7%; height:5.2%; z-index:6;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; line-height:1.04; pointer-events:none; opacity:1;
+  transform-origin:center;
+}
+.plaque-sub{
+  font-family:var(--serif); font-weight:600;
+  font-size:calc(var(--ph, 44px) * .29);
+  color:#3b2410; letter-spacing:.08em; opacity:.95;
+}
+.plaque-main{
+  font-family:var(--serif); font-weight:800;
+  font-size:calc(var(--ph, 44px) * .49);
+  color:#2b1809; letter-spacing:.05em; margin-top:1px;
+}
+.door-tap{
+  position:absolute; left:50%; top:64%; z-index:7;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  background:none; border:0; padding:0; cursor:pointer;
+  transform:translate(-50%, -36px);
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .35s ease .6s;
+}
+.knob{
+  position:relative; width:72px; height:72px; border-radius:50%;
+  display:grid; place-items:center;
+  background:radial-gradient(circle at 34% 28%, #7a5528 0%, #3a2411 55%, #1c1007 100%);
+  border:4px solid var(--brass-bright);
+  box-shadow:0 6px 18px rgba(0, 0, 0, .55), inset 0 2px 6px rgba(0, 0, 0, .55), 0 0 26px rgba(238, 190, 100, .35);
+  transition:transform .15s ease;
+}
+.knob::after{
+  content:""; width:24px; height:24px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffe3a1, #b07a28 60%, #6b4512 100%);
+  box-shadow:0 2px 6px rgba(0, 0, 0, .55);
+}
+.knob-breathe{
+  position:absolute; inset:-16px; border-radius:50%; pointer-events:none;
+  animation:knobBreathe 3.4s ease-in-out infinite;
+}
+@keyframes knobBreathe{
+  0%, 100%{ box-shadow:0 0 0 0 rgba(245, 206, 128, 0), 0 0 18px 2px rgba(245, 206, 128, .14); transform:scale(1); }
+  50%{ box-shadow:0 0 0 10px rgba(245, 206, 128, 0), 0 0 42px 12px rgba(245, 206, 128, .42); transform:scale(1.05); }
+}
+.door-cta{
+  font-family:var(--round);
+  font-size:clamp(15px, 4.3vw, 20px); line-height:1;
+  color:#fdf1d6; background:rgba(36, 22, 11, .84);
+  border:1px solid rgba(230, 180, 92, .85);
+  border-radius:999px; padding:10px 18px; white-space:nowrap;
+  letter-spacing:.02em;
+  animation:ctaBreathe 3.4s ease-in-out infinite;
+}
+@keyframes ctaBreathe{
+  0%, 100%{ box-shadow:0 4px 16px rgba(0, 0, 0, .5), 0 0 0 0 rgba(245, 206, 128, 0); }
+  50%{ box-shadow:0 4px 16px rgba(0, 0, 0, .5), 0 0 22px 2px rgba(245, 206, 128, .34); }
+}
+.door-tap:active .knob{ transform:scale(.94); }
+.door-tap:focus-visible{ outline:none; }
+.door-tap:focus-visible .door-cta{ outline:2px solid #fdf1d6; outline-offset:3px; }
+
+/* 대문 상태 전환 */
+.gate-frame, .gate-backdrop, .plaque, .gate-vignette, .door-stage{
+  transition:opacity .62s ease, transform .72s ease;
+}
+#gate.is-opening #doorLeafL{ transform:rotateY(-112deg); }
+#gate.is-opening #doorLeafR{ transform:rotateY(112deg); }
+#gate.is-opening .door-tap{
+  opacity:0; pointer-events:none;
+  transform:translate(-50%, -36px) scale(.94);
+  transition:opacity .18s ease, transform .18s ease;
+}
+#gate.is-opening .gate-peek img{ transform:scale(1.16); }
+
+.gate-peek{ transition:opacity .62s ease .05s; }
+#gate.is-entering .gate-frame{ opacity:0; transform:scale(1.16); }
+#gate.is-entering .plaque{ opacity:0; transform:scale(1.16); }
+#gate.is-entering .gate-backdrop,
+#gate.is-entering .gate-vignette,
+#gate.is-entering .door-stage{ opacity:0; }
+#gate.is-entering .gate-peek{ opacity:0; transition:opacity .46s ease; }
+
+/* 닫을 때: 열려 있는 모습을 먼저 instantaneous로 세운 뒤(.is-closing:not(.is-closing-run)),
+   .is-closing-run을 붙여 기본(닫힘) 값으로 되돌리는 전환을 태운다 */
+#gate.is-closing:not(.is-closing-run) #doorLeafL{ transform:rotateY(-112deg); transition:none; }
+#gate.is-closing:not(.is-closing-run) #doorLeafR{ transform:rotateY(112deg); transition:none; }
+#gate.is-closing:not(.is-closing-run) .gate-frame{ opacity:0; transform:scale(1.16); transition:none; }
+#gate.is-closing:not(.is-closing-run) .gate-backdrop,
+#gate.is-closing:not(.is-closing-run) .gate-vignette,
+#gate.is-closing:not(.is-closing-run) .door-stage{ opacity:0; transition:none; }
+#gate.is-closing:not(.is-closing-run) .gate-peek{ opacity:0; transition:none; }
+#gate.is-closing:not(.is-closing-run) .gate-peek img{ transform:scale(1.16); transition:none; }
+#gate.is-closing:not(.is-closing-run) .plaque,
+#gate.is-closing:not(.is-closing-run) .door-tap{
+  opacity:0; transform:translate(-50%, -36px) scale(.94); transition:none;
+}
+
+/* ============================================================
+   한지 바텀시트
+   ============================================================ */
+.sheet-scrim{
+  position:fixed; inset:0; z-index:60;
+  background:rgba(20, 12, 6, .56);
+  opacity:0; transition:opacity .28s ease;
+  touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+.sheet-scrim.show{ opacity:1; }
+.sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:70;
+  margin:0 auto; width:100%; max-width:560px;
+  max-height:min(88vh, 760px);
+  display:flex; flex-direction:column;
+  background-color:var(--sheet);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
+  border:1px solid #cfb88b; border-bottom:0;
+  border-top-left-radius:22px; border-top-right-radius:22px;
+  box-shadow:0 -14px 42px rgba(20, 12, 6, .4);
+  transform:translateY(105%);
+  transition:transform .34s cubic-bezier(.2, .85, .25, 1);
+  will-change:transform;
+}
+.sheet.show{ transform:translateY(0); }
+.sheet-head{ position:relative; flex:none; padding:14px 0 2px; }
+.sheet-grip{
+  display:block; width:42px; height:5px; border-radius:99px;
+  background:#c5ae84; margin:0 auto;
+}
+.sheet-close{
+  position:absolute; right:8px; top:4px; width:44px; height:44px;
+  display:grid; place-items:center; border:0; border-radius:50%;
+  background:transparent; color:var(--ink-soft); cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sheet-close svg{ width:22px; height:22px; display:block; }
+.sheet-close:active{ background:rgba(150, 120, 70, .16); }
+.sheet-body{
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:2px 22px calc(26px + env(safe-area-inset-bottom));
+  overscroll-behavior:contain;
+}
+.sheet-kicker{
+  margin:2px 0 4px; font-family:var(--round); font-size:14px; line-height:1.35;
+  color:var(--ochre); letter-spacing:.02em;
+}
+.sheet-title{
+  margin:0 0 10px; font-family:var(--serif); font-weight:800;
+  font-size:27px; line-height:1.25; letter-spacing:.01em; color:var(--ink);
+}
+.sheet-title-row{
+  display:flex; align-items:center; gap:11px; margin:0 0 10px;
+}
+.sheet-title-row .sheet-title{ margin:0; min-width:0; }
+.sheet-line{
+  margin:0 0 14px; font-size:15.5px; line-height:1.68; color:var(--ink-soft);
+  word-break:keep-all;
+}
+.sheet-rule{
+  height:1px; margin:4px 0 16px;
+  background:linear-gradient(to right, rgba(150, 120, 70, .65), rgba(150, 120, 70, .15) 70%, rgba(150, 120, 70, 0));
+}
+.sheet-actions{ display:grid; gap:10px; margin-top:14px; }
+.sheet-note{
+  margin:14px 0 0; font-size:13.5px; line-height:1.55; color:var(--ink-faint);
+  word-break:keep-all;
+}
+.sheet-url{
+  margin:8px 2px 0; font-size:13px; line-height:1.45; color:var(--ink-faint);
+  word-break:break-all;
+}
+.linklike{
+  background:none; border:0; padding:0; font:inherit; color:var(--ochre);
+  font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:52px; padding:12px 20px;
+  border-radius:12px; border:1px solid transparent;
+  font-family:var(--round); font-size:17px; line-height:1.2; letter-spacing:.01em;
+  text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, background .15s ease;
+}
+.btn .ico-arrow{ width:18px; height:18px; flex:none; }
+.btn-primary{
+  background:var(--wood); color:#f9efd8; border-color:#6f4a22;
+  box-shadow:0 3px 0 #1a0f07;
+}
+.btn-primary:active{ transform:translateY(2px); box-shadow:0 1px 0 #1a0f07; }
+.btn-soft{
+  background:#f1e3c4; color:var(--ink); border-color:#c3aa7c;
+}
+.btn-soft:active{ background:#e9d8b4; transform:translateY(1px); }
+.btn-small{ min-height:44px; padding:8px 14px; font-size:15px; width:auto; justify-self:start; }
+.btn:focus-visible{ outline:2px solid var(--ochre); outline-offset:2px; }
+
+.notice{
+  display:grid; gap:12px; padding:14px 16px;
+  background:#f4e4bf; border:1px dashed #a8803f; border-radius:12px;
+}
+.notice p{ margin:0; font-size:15px; line-height:1.55; color:var(--ink); word-break:keep-all; }
+.notice strong{ font-weight:700; }
+.notice-inline{ margin:2px 0 12px; padding:11px 14px; }
+.notice-inline p{ font-size:14px; line-height:1.5; }
+
+.addr-card{
+  display:grid; gap:8px; padding:14px 16px;
+  background:#f1e4c6; border:1px solid var(--line); border-radius:14px;
+}
+.addr-label{
+  font-size:12.5px; font-weight:700; letter-spacing:.05em; color:var(--brass);
+}
+.addr-text{
+  margin:0; font-family:var(--serif); font-weight:700; font-size:19px; line-height:1.45;
+  color:var(--ink); word-break:keep-all;
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; cursor:text;
+}
+.addr-sub{ font-family:var(--sans); font-weight:500; font-size:14.5px; color:var(--ink-soft); }
+.addr-hint{ margin:0; font-size:13px; line-height:1.5; color:var(--ink-faint); }
+
+.set-form{ display:grid; gap:0; margin-top:2px; }
+.field{
+  display:grid; gap:6px; padding:11px 0 12px;
+  border-bottom:1px solid var(--line-soft);
+}
+.field-label{ font-size:14px; font-weight:600; line-height:1.4; color:var(--ink-soft); }
+.field-input{
+  width:100%; min-height:48px; padding:11px 12px;
+  font-family:var(--sans); font-size:16px; line-height:1.4; color:var(--ink);
+  background:#fffaf0; border:1px solid #c6ac7c; border-radius:10px;
+  -webkit-appearance:none; appearance:none;
+}
+.field-input::placeholder{ color:#9c886b; }
+.field-input:focus{
+  outline:none; border-color:var(--ochre);
+  box-shadow:0 0 0 3px rgba(140, 74, 26, .18);
+}
+.field-saved{
+  min-height:16px; font-size:12.5px; font-weight:600; line-height:1.3;
+  color:#2e6a2a; opacity:0; transition:opacity .2s ease;
+}
+.field-saved.on{ opacity:1; }
+.set-form .btn{ margin-top:18px; }
+
+@media (prefers-reduced-motion: reduce){
+  .pin-ring, .knob-breathe, .door-cta{ animation:none; }
+  .door-leaf{ transition-duration:.25s; }
+  .gate-frame, .gate-backdrop, .plaque, .gate-vignette, .door-stage{ transition-duration:.2s; }
+  .gate-peek img{ transition-duration:.2s; }
+  .sheet{ transition-duration:.15s; }
+  .sheet-scrim{ transition-duration:.15s; }
+}
+</style>
+</head>
+<body data-view="gate">
+
+<!-- ============ 안쪽: 탕제원 페이지 ============ -->
+<main id="inside" inert aria-hidden="true" tabindex="-1">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-name">경동건강원</span>
+      </div>
+      <nav class="top-actions" aria-label="페이지 메뉴">
+        <button type="button" class="tbtn" id="btnSettings">링크 설정</button>
+        <button type="button" class="tbtn" id="btnGateClose">대문 닫기</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <p class="hero-kicker">가업 3대 보약다림 · 부평종합시장</p>
+      <h1 class="hero-title">탕제원에 오신 걸 환영합니다</h1>
+      <p class="hero-sub">약재를 고르고, 정성을 다해 달이고, 보약으로 정갈하게 싸 드리는 — 경동건강원의 하루가 이 안에 있습니다. 궁금한 공간을 눌러 보세요.</p>
+    </section>
+
+    <section class="pano-section" aria-label="탕제원 풍경">
+      <div class="pano-frame" id="panoFrame">
+        <div class="pano-scroll" id="panoScroll">
+          <div class="pano" id="pano">
+            <img class="pano-img" src="IMG_3526.jpeg" width="1493" height="640" alt="햇살이 한지 창으로 스며드는 탕제원 — 약재를 손질하고, 옹기 약탕기로 한약을 달이고, 보약을 보자기에 싸는 모습">
+            <button type="button" class="pin p1" data-id="herbs" style="left:13.4%; top:59%" aria-label="약재 손질 — 블로그 열기">
+              <span class="pin-ring" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 11 10 6 19 5c0 9-5 14-13 14h-1z"/><path d="M5 19c2.5-5 6-8.5 10-11"/></svg>
+              <span class="pin-label">약재 손질</span>
+            </button>
+            <button type="button" class="pin p2" data-id="brew" style="left:39.5%; top:61%" aria-label="한약 달이기 — 유튜브 열기">
+              <span class="pin-ring" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V9.5h7V11"/><path d="M4 11h13v5.5A2.5 2.5 0 0 1 14.5 19h-8A2.5 2.5 0 0 1 4 16.5V11z"/><path d="M17 12.5l2.2-1.3"/><path d="M8.5 8c0-1.3 1.2-1.6 1.2-2.8M12.8 8c0-1.3 1.2-1.6 1.2-2.8"/><path d="M3 20h16"/></svg>
+              <span class="pin-label">한약 달이기</span>
+            </button>
+            <button type="button" class="pin p3" data-id="pack" style="left:63.5%; top:64%" aria-label="보약 포장 — 쇼핑몰 열기">
+              <span class="pin-ring" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.6"/><path d="M4 14h16M12 10v10"/><path d="M12 10c-1.2-2.6-4.6-2.9-4.6-1.2S9.8 10 12 10zm0 0c1.2-2.6 4.6-2.9 4.6-1.2S14.2 10 12 10z"/></svg>
+              <span class="pin-label">보약 포장</span>
+            </button>
+            <button type="button" class="pin p4" data-id="tea" style="left:87%; top:70%" aria-label="사랑방 차 — 카페 열기">
+              <span class="pin-ring" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-4z"/><path d="M16 12h1.8a2.4 2.4 0 0 1 0 4.8H16"/><path d="M3.5 21h15"/><path d="M9 8c0-1.2 1-1.6 1-2.8M12.6 8c0-1.2 1-1.6 1-2.8"/></svg>
+              <span class="pin-label">사랑방 차</span>
+            </button>
+            <button type="button" class="pin p5 label-top" data-id="visit" style="left:50%; top:88%" aria-label="오시는 길 — 주소와 전화 문의">
+              <span class="pin-ring" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5c3-1 5.4-3 9-5.5 3.6 2.5 6 4.5 9 5.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg>
+              <span class="pin-label">오시는 길</span>
+            </button>
+          </div>
+        </div>
+        <div class="pano-fade pano-fade-l" id="panoFadeL" aria-hidden="true"></div>
+        <div class="pano-fade pano-fade-r" id="panoFadeR" aria-hidden="true"></div>
+      </div>
+      <p class="pano-hint" id="panoHint" hidden>← 그림을 옆으로 밀어 탕제원을 둘러보세요 →</p>
+    </section>
+
+    <section class="spaces" aria-labelledby="spacesTitle">
+      <div class="sec-head">
+        <h2 id="spacesTitle">탕제원의 다섯 공간</h2>
+        <p>공간을 누르면 그곳에서 이어지는 곳으로 안내해 드려요.</p>
+      </div>
+      <div class="space-grid">
+        <button type="button" class="space-card" data-id="herbs">
+          <span class="card-head">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 10 6 19 5c0 9-5 14-13 14h-1z"/><path d="M5 19c2.5-5 6-8.5 10-11"/></svg></span>
+            <span class="card-dest">블로그</span>
+            <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </span>
+          <span class="card-name">약재 손질</span>
+          <span class="card-desc">약재 이야기 · 복용 가이드</span>
+        </button>
+        <button type="button" class="space-card" data-id="brew">
+          <span class="card-head">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V9.5h7V11"/><path d="M4 11h13v5.5A2.5 2.5 0 0 1 14.5 19h-8A2.5 2.5 0 0 1 4 16.5V11z"/><path d="M17 12.5l2.2-1.3"/><path d="M8.5 8c0-1.3 1.2-1.6 1.2-2.8M12.8 8c0-1.3 1.2-1.6 1.2-2.8"/><path d="M3 20h16"/></svg></span>
+            <span class="card-dest">유튜브</span>
+            <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </span>
+          <span class="card-name">한약 달이기</span>
+          <span class="card-desc">정성 달임 과정 영상</span>
+        </button>
+        <button type="button" class="space-card" data-id="pack">
+          <span class="card-head">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.6"/><path d="M4 14h16M12 10v10"/><path d="M12 10c-1.2-2.6-4.6-2.9-4.6-1.2S9.8 10 12 10zm0 0c1.2-2.6 4.6-2.9 4.6-1.2S14.2 10 12 10z"/></svg></span>
+            <span class="card-dest">쇼핑몰</span>
+            <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </span>
+          <span class="card-name">보약 포장</span>
+          <span class="card-desc">주문 · 선물세트</span>
+        </button>
+        <button type="button" class="space-card" data-id="tea">
+          <span class="card-head">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-4z"/><path d="M16 12h1.8a2.4 2.4 0 0 1 0 4.8H16"/><path d="M3.5 21h15"/><path d="M9 8c0-1.2 1-1.6 1-2.8M12.6 8c0-1.2 1-1.6 1-2.8"/></svg></span>
+            <span class="card-dest">카페</span>
+            <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </span>
+          <span class="card-name">사랑방 차</span>
+          <span class="card-desc">후기 · 건강 사랑방</span>
+        </button>
+        <button type="button" class="space-card" data-id="visit">
+          <span class="card-head">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5c3-1 5.4-3 9-5.5 3.6 2.5 6 4.5 9 5.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></span>
+            <span class="card-dest">지도 · 전화</span>
+            <span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </span>
+          <span class="card-name">오시는 길</span>
+          <span class="card-desc">인천 부평구 부흥로316번길 38-9</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="foot-brand">가업 3대 보약다림 · 경동건강원</p>
+      <p class="foot-addr">인천 부평구 부흥로316번길 38-9 (부평종합시장 안)</p>
+      <p class="foot-tel" id="footTel" hidden></p>
+      <div class="foot-actions">
+        <button type="button" class="ghost" id="footSettings">링크 설정</button>
+        <button type="button" class="ghost" id="footClose">대문 닫기</button>
+      </div>
+      <p class="foot-note">한옥 대문을 다시 보려면 ‘대문 닫기’를 눌러 주세요.</p>
+    </footer>
+  </div>
+</main>
+
+<!-- ============ 대문: 옛 한옥 대문 화면 ============ -->
+<div id="gate" role="region" aria-label="경동건강원 옛 한옥 대문">
+  <div class="gate-backdrop" aria-hidden="true"></div>
+  <div class="gate-scene" id="gateScene">
+    <div class="gate-peek" aria-hidden="true"><img src="IMG_3526.jpeg" alt=""></div>
+    <div class="gate-frame" id="gateFrame" aria-hidden="true">
+      <div class="gf" id="gfTop"><i></i></div>
+      <div class="gf" id="gfBottom"><i></i></div>
+      <div class="gf" id="gfLeft"><i></i></div>
+      <div class="gf" id="gfRight"><i></i></div>
+    </div>
+    <div class="door-stage" aria-hidden="true">
+      <div class="door-leaf" id="doorLeafL"></div>
+      <div class="door-leaf" id="doorLeafR"></div>
+    </div>
+    <div class="gate-vignette" aria-hidden="true"></div>
+    <div class="plaque" id="plaque">
+      <span class="plaque-sub">가업 3대 보약다림</span>
+      <span class="plaque-main">경동건강원</span>
+    </div>
+    <button type="button" id="doorTap" class="door-tap" aria-label="대문 열고 들어가기">
+      <span class="knob" aria-hidden="true"><span class="knob-breathe"></span></span>
+      <span class="door-cta">대문 열고 들어가기</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============ 한지 바텀시트 ============ -->
+<div class="sheet-scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head">
+    <span class="sheet-grip" aria-hidden="true"></span>
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<noscript>
+  <p style="padding:20px;font-family:sans-serif;">이 페이지는 자바스크립트가 켜져 있어야 대문을 열고 들어갈 수 있습니다.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- 주소·키 ---------- */
+  var KEYS = {
+    blog: 'gdhome:blog',
+    youtube: 'gdhome:youtube',
+    shop: 'gdhome:shop',
+    cafe: 'gdhome:cafe',
+    phone: 'gdhome:phone'
+  };
+  var ADDRESS = '인천 부평구 부흥로316번길 38-9';
+  var ADDRESS_FULL = '인천 부평구 부흥로316번길 38-9 (부평종합시장 안)';
+  var MAP_URL = 'https://map.naver.com/p/search/' + encodeURIComponent(ADDRESS + ' 경동건강원');
+
+  var SPACES = {
+    herbs: {
+      name: '약재 손질', dest: '블로그', field: 'blog', key: KEYS.blog, kind: 'link',
+      kicker: '블로그 · 약재 이야기 · 복용 가이드',
+      line: '약재를 고르고 다듬는 이야기, 한약 복용 가이드를 블로그에 정성껏 적어 두었습니다.',
+      action: '블로그 열기'
+    },
+    brew: {
+      name: '한약 달이기', dest: '유튜브', field: 'youtube', key: KEYS.youtube, kind: 'link',
+      kicker: '유튜브 · 정성 달임 과정 영상',
+      line: '옹기 약탕기마다 김이 모락모락 — 정성껏 약을 달이는 과정을 영상으로 보여 드립니다.',
+      action: '유튜브 열기'
+    },
+    pack: {
+      name: '보약 포장', dest: '쇼핑몰', field: 'shop', key: KEYS.shop, kind: 'link',
+      kicker: '쇼핑몰 · 주문 · 선물세트',
+      line: '보약 파우치와 전통 보자기, 나무 상자에 정성을 담아 드립니다. 주문과 선물세트를 쇼핑몰에서 만나 보세요.',
+      action: '쇼핑몰 열기'
+    },
+    tea: {
+      name: '사랑방 차', dest: '카페', field: 'cafe', key: KEYS.cafe, kind: 'link',
+      kicker: '카페 · 후기 · 건강 사랑방',
+      line: '한지 창가 사랑방처럼 편안한 곳 — 손님 후기와 건강 이야기를 나누는 카페입니다.',
+      action: '카페 열기'
+    },
+    visit: {
+      name: '오시는 길', dest: '전화 문의', field: 'phone', key: KEYS.phone, kind: 'visit',
+      kicker: '부평종합시장 안 · 전화 문의',
+      line: '부평종합시장 안, 경동건강원입니다. 전화로 편하게 문의해 주세요.',
+      action: '지도에서 보기'
+    }
+  };
+
+  var FIELDS = [
+    { field: 'blog', key: KEYS.blog, label: '약재 손질 · 네이버 블로그 주소', ph: 'https://blog.naver.com/아이디', inputmode: 'url', type: 'text' },
+    { field: 'youtube', key: KEYS.youtube, label: '한약 달이기 · 유튜브 주소', ph: 'https://www.youtube.com/@채널', inputmode: 'url', type: 'text' },
+    { field: 'shop', key: KEYS.shop, label: '보약 포장 · 스마트스토어(쇼핑몰) 주소', ph: 'https://smartstore.naver.com/스토어', inputmode: 'url', type: 'text' },
+    { field: 'cafe', key: KEYS.cafe, label: '사랑방 차 · 네이버 카페 주소', ph: 'https://cafe.naver.com/카페', inputmode: 'url', type: 'text' },
+    { field: 'phone', key: KEYS.phone, label: '오시는 길 · 전화번호', ph: '032-000-0000', inputmode: 'tel', type: 'tel' }
+  ];
+
+  var ARROW_SVG = '<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9.5 7H17v7.5"/></svg>';
+
+  /* ---------- 저장 ---------- */
+  function getVal(key) {
+    try { return (localStorage.getItem(key) || '').trim(); } catch (e) { return ''; }
+  }
+  function setVal(key, val) {
+    try {
+      if (val) { localStorage.setItem(key, val); }
+      else { localStorage.removeItem(key); }
+    } catch (e) {}
+  }
+
+  /* ---------- 주소 정리 ---------- */
+  function normalizeLink(raw) {
+    var v = String(raw || '').trim();
+    if (!v) { return ''; }
+    if (/^https?:\/\//i.test(v)) { return v; }
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(v)) { return ''; } /* javascript:, data: 등 거부 */
+    return 'https://' + v.replace(/^\/+/, '');
+  }
+  function normalizePhone(raw) {
+    var v = String(raw || '').trim();
+    if (!v) { return ''; }
+    var plus = v.charAt(0) === '+';
+    var digits = v.replace(/[^\d]/g, '');
+    if (digits.length < 7) { return ''; }
+    return (plus ? '+' : '') + digits;
+  }
+  function telHref(raw) {
+    var n = normalizePhone(raw);
+    return n ? 'tel:' + n : '';
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  /* ============================================================
+     대문 레이아웃 (이미지 좌표 → 화면 px)
+     ============================================================ */
+  var GATE_IMG_W = 864, GATE_IMG_H = 1152;
+  var DOOR = { x1: 278 / 864, x2: 594 / 864, y1: 582 / 1152, y2: 896 / 1152 };
+  var PLAQUE = { x1: 318 / 864, x2: 570 / 864, y1: 478 / 1152, y2: 538 / 1152 };
+  var ANCHOR_Y = (DOOR.y1 + DOOR.y2) / 2;
+
+  function setBox(el, x, y, w, h) {
+    if (!el) { return; }
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.width = Math.max(0, w) + 'px';
+    el.style.height = Math.max(0, h) + 'px';
+  }
+  function setBg(iEl, gx, gy, imgX, imgY, dw, dh) {
+    if (!iEl) { return; }
+    iEl.style.backgroundSize = dw + 'px ' + dh + 'px';
+    iEl.style.backgroundPosition = (imgX - gx) + 'px ' + (imgY - gy) + 'px';
+  }
+
+  function layoutGate() {
+    var vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth || 390;
+    var vh = window.innerHeight || 844;
+    var AR = GATE_IMG_W / GATE_IMG_H;
+    var scene = $('#gateScene');
+    if (!scene) { return; }
+
+    /* 대문(현판 + 쌍여닫이 문)을 화면에 시원하게 크게 표시 */
+    var sw = vw, sh = vh, sx = 0, sy = 0;
+    var doorFracW = DOOR.x2 - DOOR.x1;
+    var groupFracH = DOOR.y2 - PLAQUE.y1;
+    var baseScale = Math.max(sw / GATE_IMG_W, sh / GATE_IMG_H);
+    var targetScale = Math.min(
+      (vw * 0.88) / (doorFracW * GATE_IMG_W),
+      (vh * 0.68) / (groupFracH * GATE_IMG_H)
+    );
+    var scale = Math.max(baseScale, targetScale);
+    var dw = GATE_IMG_W * scale;
+    var dh = GATE_IMG_H * scale;
+    if (dw < vw) {
+      sw = dw;
+      sx = (vw - sw) / 2;
+    }
+    var midDoorX = (DOOR.x1 + DOOR.x2) / 2;
+    var midGroupY = (PLAQUE.y1 + DOOR.y2) / 2;
+    var rx = sw / 2 - midDoorX * dw;
+    var ry = sh * 0.52 - midGroupY * dh;
+    rx = Math.min(0, Math.max(sw - dw, rx));
+    ry = Math.min(0, Math.max(sh - dh, ry));
+
+    setBox(scene, sx, sy, sw, sh);
+
+    var dL = rx + DOOR.x1 * dw, dR = rx + DOOR.x2 * dw;
+    var dT = ry + DOOR.y1 * dh, dB = ry + DOOR.y2 * dh;
+    var dW = dR - dL, dH = dB - dT, midX = dL + dW / 2;
+
+    var gf = [
+      ['#gfTop', 0, 0, sw, dT],
+      ['#gfBottom', 0, dB, sw, sh - dB],
+      ['#gfLeft', 0, dT, dL, dH],
+      ['#gfRight', dR, dT, sw - dR, dH]
+    ];
+    gf.forEach(function (g) {
+      var el = $(g[0]);
+      setBox(el, g[1], g[2], g[3], g[4]);
+      if (el) { setBg(el.querySelector('i'), g[1], g[2], rx, ry, dw, dh); }
+    });
+
+    var leafL = $('#doorLeafL'), leafR = $('#doorLeafR');
+    if (leafL) {
+      setBox(leafL, dL, dT, dW / 2, dH);
+      leafL.style.backgroundSize = dw + 'px ' + dh + 'px';
+      leafL.style.backgroundPosition = (rx - dL) + 'px ' + (ry - dT) + 'px';
+    }
+    if (leafR) {
+      setBox(leafR, midX, dT, dW / 2, dH);
+      leafR.style.backgroundSize = dw + 'px ' + dh + 'px';
+      leafR.style.backgroundPosition = (rx - midX) + 'px ' + (ry - dT) + 'px';
+    }
+
+    var pq = $('#plaque');
+    if (pq) {
+      var pL = rx + PLAQUE.x1 * dw, pR = rx + PLAQUE.x2 * dw;
+      var pT = ry + PLAQUE.y1 * dh, pB = ry + PLAQUE.y2 * dh;
+      setBox(pq, pL, pT, pR - pL, pB - pT);
+      pq.style.setProperty('--ph', (pB - pT) + 'px');
+    }
+
+    var tap = $('#doorTap');
+    if (tap) {
+      tap.style.left = midX + 'px';
+      tap.style.top = (dT + dH * 0.5) + 'px';
+    }
+  }
+
+  /* ============================================================
+     대문 열기 / 닫기
+     ============================================================ */
+  var timers = {};
+  var body = document.body;
+
+  function lockScroll(on) {
+    document.documentElement.classList.toggle('lock', !!on);
+  }
+  function setInsideInteractive(on) {
+    var inside = $('#inside');
+    if (!inside) { return; }
+    if (on) {
+      inside.removeAttribute('inert');
+      inside.removeAttribute('aria-hidden');
+    } else {
+      inside.setAttribute('inert', '');
+      inside.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function openGate() {
+    if (body.dataset.view !== 'gate') { return; }
+    var gate = $('#gate');
+    if (!gate) { return; }
+    body.dataset.view = 'opening';
+    layoutGate();
+    void gate.offsetWidth;
+    gate.classList.add('is-opening');
+
+    clearTimeout(timers.enter);
+    clearTimeout(timers.inside);
+    timers.enter = setTimeout(function () {
+      gate.classList.add('is-entering');
+    }, 760);
+    timers.inside = setTimeout(function () {
+      gate.classList.remove('is-opening', 'is-entering');
+      body.dataset.view = 'inside';
+      setInsideInteractive(true);
+      lockScroll(false);
+      var inside = $('#inside');
+      if (inside && inside.focus) { try { inside.focus({ preventScroll: true }); } catch (e) {} }
+      updatePanoHint();
+    }, 1560);
+  }
+
+  function closeGate() {
+    if (body.dataset.view !== 'inside') { return; }
+    if (sheetEl && !sheetEl.hidden) { hideSheet(true); }
+    var gate = $('#gate');
+    if (!gate) { return; }
+    try { window.scrollTo(0, 0); } catch (e) {}
+    setInsideInteractive(false);
+    lockScroll(true);
+    body.dataset.view = 'closing';
+    gate.classList.remove('is-opening', 'is-entering', 'is-closing-run');
+    gate.classList.add('is-closing');
+    layoutGate();
+    void gate.offsetWidth;
+    requestAnimationFrame(function () {
+      gate.classList.add('is-closing-run');
+    });
+    clearTimeout(timers.close);
+    timers.close = setTimeout(function () {
+      gate.classList.remove('is-closing', 'is-closing-run');
+      body.dataset.view = 'gate';
+      var tap = $('#doorTap');
+      if (tap && tap.focus) { try { tap.focus({ preventScroll: true }); } catch (e) {} }
+    }, 1180);
+  }
+
+  /* ============================================================
+     파노라마 안내
+     ============================================================ */
+  var panoScroll = $('#panoScroll');
+  function updatePanoHint() {
+    if (!panoScroll) { return; }
+    var max = panoScroll.scrollWidth - panoScroll.clientWidth;
+    var can = max > 6;
+    var hint = $('#panoHint');
+    if (hint) { hint.hidden = !can; }
+    updatePanoFades();
+  }
+  function updatePanoFades() {
+    if (!panoScroll) { return; }
+    var max = panoScroll.scrollWidth - panoScroll.clientWidth;
+    var x = panoScroll.scrollLeft || 0;
+    var fl = $('#panoFadeL'), fr = $('#panoFadeR');
+    if (fl) { fl.classList.toggle('on', max > 6 && x > 8); }
+    if (fr) { fr.classList.toggle('on', max > 6 && x < max - 8); }
+  }
+
+  /* ============================================================
+     한지 바텀시트
+     ============================================================ */
+  var sheetEl = $('#sheet');
+  var scrim = $('#scrim');
+  var sheetBody = $('#sheetBody');
+  var sheetClose = $('#sheetClose');
+  var lastFocus = null;
+  var hideTimer = null;
+
+  function showSheet() {
+    if (!sheetEl || !scrim) { return; }
+    lastFocus = document.activeElement;
+    clearTimeout(hideTimer);
+    scrim.hidden = false;
+    sheetEl.hidden = false;
+    void sheetEl.offsetHeight;
+    scrim.classList.add('show');
+    sheetEl.classList.add('show');
+    document.documentElement.classList.add('sheet-open');
+    if (sheetClose && sheetClose.focus) { try { sheetClose.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function hideSheet(immediate) {
+    if (!sheetEl || !scrim) { return; }
+    if (sheetEl.hidden) { return; }
+    scrim.classList.remove('show');
+    sheetEl.classList.remove('show');
+    document.documentElement.classList.remove('sheet-open');
+    clearTimeout(hideTimer);
+    var finish = function () {
+      if (sheetEl.classList.contains('show')) { return; }
+      sheetEl.hidden = true;
+      scrim.hidden = true;
+      sheetBody.innerHTML = '';
+    };
+    if (immediate === true) { finish(); }
+    else { hideTimer = setTimeout(finish, 380); }
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function openSpace(id) {
+    var sp = SPACES[id];
+    if (!sp) { return; }
+    if (sp.kind === 'visit') { renderVisit(); }
+    else { renderLinkSpace(id); }
+    showSheet();
+  }
+
+  function renderLinkSpace(id) {
+    var sp = SPACES[id];
+    var raw = getVal(sp.key);
+    var href = normalizeLink(raw);
+    var html = '';
+    html += '<p class="sheet-kicker">' + esc(sp.kicker) + '</p>';
+    html += '<h2 class="sheet-title" id="sheetTitle">' + esc(sp.name) + '</h2>';
+    html += '<p class="sheet-line">' + esc(sp.line) + '</p>';
+    html += '<div class="sheet-rule" aria-hidden="true"></div>';
+    if (href) {
+      html += '<a class="btn btn-primary" id="sheetGo" href="' + esc(href) + '" rel="noopener noreferrer">' + esc(sp.action) + ARROW_SVG + '</a>';
+      html += '<p class="sheet-url">' + esc(href.replace(/^https?:\/\//i, '')) + '</p>';
+      html += '<p class="sheet-note">주소를 바꾸려면 <button type="button" class="linklike" data-act="to-settings" data-focus="' + esc(sp.field) + '" data-from="' + esc(id) + '" data-edit="1">링크 설정</button>에서 고칠 수 있어요.</p>';
+    } else {
+      html += '<div class="notice" role="status">';
+      html += '<p><strong>아직 ' + esc(sp.dest) + ' 주소가 비어 있어요.</strong><br>링크 설정에서 실제 주소를 넣어 주세요.</p>';
+      html += '<button type="button" class="btn btn-primary" data-act="to-settings" data-focus="' + esc(sp.field) + '" data-from="' + esc(id) + '">링크 설정 열기</button>';
+      html += '</div>';
+      html += '<p class="sheet-note">주소를 넣고 나면 이 자리가 바로가기 버튼으로 바뀌어요.</p>';
+    }
+    sheetBody.innerHTML = html;
+    var go = $('#sheetGo', sheetBody);
+    if (go && go.focus) {
+      setTimeout(function () { try { go.focus({ preventScroll: true }); } catch (e) {} }, 360);
+    }
+  }
+
+  function renderVisit() {
+    var ph = getVal(KEYS.phone);
+    var tel = telHref(ph);
+    var html = '';
+    html += '<p class="sheet-kicker">부평종합시장 안 · 찾아오시는 길</p>';
+    html += '<div class="sheet-title-row">';
+    html += '<h2 class="sheet-title" id="sheetTitle">오시는 길</h2>';
+    html += '</div>';
+    html += '<p class="sheet-line">' + esc(SPACES.visit.line) + '</p>';
+    html += '<div class="sheet-rule" aria-hidden="true"></div>';
+    html += '<div class="addr-card">';
+    html += '<span class="addr-label">주소</span>';
+    html += '<p class="addr-text">' + esc(ADDRESS) + '<br><span class="addr-sub">(부평종합시장 안)</span></p>';
+    html += '<p class="addr-hint">주소를 길게 눌러 복사할 수 있어요.</p>';
+    html += '</div>';
+    html += '<div class="sheet-actions">';
+    html += '<a class="btn btn-primary" id="mapLink" href="' + esc(MAP_URL) + '" rel="noopener noreferrer">지도에서 보기' + ARROW_SVG + '</a>';
+    if (tel) {
+      html += '<a class="btn btn-primary" id="telLink" href="' + esc(tel) + '">전화 걸기 · ' + esc(ph) + '</a>';
+    } else {
+      html += '<button type="button" class="btn btn-primary" data-act="to-settings" data-focus="phone" data-from="visit">전화번호 넣기</button>';
+    }
+    html += '</div>';
+    if (!tel) {
+      html += '<p class="sheet-note">전화번호를 넣으면 이 자리에서 바로 전화를 걸 수 있어요.</p>';
+    } else {
+      html += '<p class="sheet-note">전화번호를 바꾸려면 <button type="button" class="linklike" data-act="to-settings" data-focus="phone" data-from="visit" data-edit="1">링크 설정</button>에서 고칠 수 있어요.</p>';
+    }
+    sheetBody.innerHTML = html;
+    var map = $('#mapLink', sheetBody);
+    if (map && map.focus) {
+      setTimeout(function () { try { map.focus({ preventScroll: true }); } catch (e) {} }, 360);
+    }
+  }
+
+  function openSettings(focusField, fromId) {
+    var src = fromId && SPACES[fromId];
+    var html = '';
+    html += '<p class="sheet-kicker">연결 주소</p>';
+    html += '<h2 class="sheet-title" id="sheetTitle">링크 설정</h2>';
+    html += '<p class="sheet-line">탕제원의 다섯 공간에 연결할 주소를 넣어 주세요. 입력한 내용은 이 미니앱에 바로 저장돼요.</p>';
+    if (src) {
+      var need = src.kind === 'visit' ? '전화번호' : (src.dest + ' 주소');
+      html += '<div class="notice notice-inline" role="status"><p><strong>‘' + esc(src.name) + '’</strong>에 연결할 ' + esc(need) + '를 아래에 넣어 주세요.</p></div>';
+    }
+    html += '<form class="set-form" id="setForm" autocomplete="off" novalidate>';
+    for (var i = 0; i < FIELDS.length; i++) {
+      var f = FIELDS[i];
+      html += '<label class="field" data-field="' + esc(f.field) + '">';
+      html += '<span class="field-label">' + esc(f.label) + '</span>';
+      html += '<input class="field-input" type="' + esc(f.type) + '" inputmode="' + esc(f.inputmode) + '" data-key="' + esc(f.key) + '" data-field="' + esc(f.field) + '" placeholder="' + esc(f.ph) + '" value="' + esc(getVal(f.key)) + '" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">';
+      html += '<span class="field-saved" aria-live="polite"></span>';
+      html += '</label>';
+    }
+    html += '<button type="submit" class="btn btn-primary" id="setDone">저장하고 닫기</button>';
+    html += '</form>';
+    html += '<p class="sheet-note">비워 두면 그 공간에는 ‘링크 설정에서 실제 주소를 넣어 주세요’ 안내가 보여요.</p>';
+    sheetBody.innerHTML = html;
+
+    var form = $('#setForm', sheetBody);
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        flushAll();
+        hideSheet();
+      });
+    }
+    $$('.field-input', sheetBody).forEach(function (inp) {
+      var key = inp.getAttribute('data-key');
+      var wrap = inp.parentNode;
+      var saved = wrap && wrap.querySelector ? wrap.querySelector('.field-saved') : null;
+      var t = null;
+      var doSave = function () {
+        var v = String(inp.value || '').trim();
+        setVal(key, v);
+        if (saved) {
+          saved.textContent = v ? '저장됨' : '비어 있음 — 주소를 넣어 주세요';
+          saved.classList.add('on');
+          clearTimeout(saved._t);
+          saved._t = setTimeout(function () { saved.classList.remove('on'); }, 1800);
+        }
+        if (key === KEYS.phone) { updatePhoneDisplay(); }
+      };
+      inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(doSave, 350); });
+      inp.addEventListener('change', doSave);
+      inp.addEventListener('blur', doSave);
+    });
+
+    if (focusField) {
+      setTimeout(function () {
+        var target = sheetBody.querySelector('input[data-field="' + focusField + '"]');
+        if (target) {
+          try { target.focus(); } catch (e) {}
+          try { if (target.scrollIntoView) { target.scrollIntoView({ block: 'center' }); } } catch (e) {}
+        }
+      }, 380);
+    }
+  }
+
+  function flushAll() {
+    $$('.field-input', sheetBody).forEach(function (inp) {
+      var key = inp.getAttribute('data-key');
+      setVal(key, String(inp.value || '').trim());
+    });
+    updatePhoneDisplay();
+  }
+
+  function updatePhoneDisplay() {
+    var ph = String(getVal(KEYS.phone)).trim();
+    var tel = telHref(ph);
+    var el = $('#footTel');
+    if (!el) { return; }
+    if (tel) {
+      el.hidden = false;
+      el.innerHTML = '전화 <a href="' + esc(tel) + '">' + esc(ph) + '</a>';
+    } else {
+      el.hidden = true;
+      el.textContent = '';
+    }
+  }
+
+  /* ---------- 시트 안 동작 (위임) ---------- */
+  if (sheetBody) {
+    sheetBody.addEventListener('click', function (e) {
+      var t = e && e.target;
+      while (t && t !== sheetBody && !(t.getAttribute && t.getAttribute('data-act'))) { t = t.parentNode; }
+      if (!t || t === sheetBody) { return; }
+      var act = t.getAttribute('data-act');
+      if (act === 'to-settings') {
+        var focusField = t.getAttribute('data-focus') || null;
+        var fromId = t.getAttribute('data-from') || null;
+        var isEdit = t.getAttribute('data-edit') === '1';
+        openSettings(focusField, isEdit ? null : fromId);
+      }
+    });
+  }
+
+  /* ---------- 이벤트 묶기 ---------- */
+  var doorTap = $('#doorTap');
+  if (doorTap) { doorTap.addEventListener('click', openGate); }
+  var btnGateClose = $('#btnGateClose');
+  if (btnGateClose) { btnGateClose.addEventListener('click', closeGate); }
+  var footClose = $('#footClose');
+  if (footClose) { footClose.addEventListener('click', closeGate); }
+  var btnSettings = $('#btnSettings');
+  if (btnSettings) { btnSettings.addEventListener('click', function () { openSettings(null, null); showSheet(); }); }
+  var footSettings = $('#footSettings');
+  if (footSettings) { footSettings.addEventListener('click', function () { openSettings(null, null); showSheet(); }); }
+  if (sheetClose) { sheetClose.addEventListener('click', function () { hideSheet(); }); }
+  if (scrim) { scrim.addEventListener('click', function () { hideSheet(); }); }
+
+  $$('.pin, .space-card').forEach(function (el) {
+    el.addEventListener('click', function () { openSpace(el.getAttribute('data-id')); });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var key = e && e.key;
+    if (key === 'Escape' && sheetEl && !sheetEl.hidden) { hideSheet(); return; }
+    if (key === 'Tab' && sheetEl && !sheetEl.hidden) {
+      var f = $$('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', sheetEl);
+      if (!f.length) { return; }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  if (panoScroll) { panoScroll.addEventListener('scroll', updatePanoFades, { passive: true }); }
+  var panoImg = $('.pano-img');
+  if (panoImg) {
+    panoImg.addEventListener('load', function () { updatePanoHint(); });
+    if (panoImg.complete) { updatePanoHint(); }
+  }
+
+  window.addEventListener('resize', function () { layoutGate(); updatePanoHint(); });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(function () { layoutGate(); updatePanoHint(); }, 260);
+  });
+
+  /* ---------- 시작 ---------- */
+  lockScroll(true);
+  setInsideInteractive(false);
+  updatePhoneDisplay();
+  layoutGate();
+  updatePanoHint();
+
+  /* 디버그/검증용 (화면에는 영향 없음) */
+  window.__gdhome = {
+    openGate: openGate, closeGate: closeGate, openSpace: openSpace, openSettings: openSettings,
+    showSheet: showSheet, hideSheet: hideSheet, layoutGate: layoutGate,
+    normalizeLink: normalizeLink, normalizePhone: normalizePhone, telHref: telHref,
+    getVal: getVal, setVal: setVal, SPACES: SPACES, KEYS: KEYS, FIELDS: FIELDS,
+    DOOR: DOOR, PLAQUE: PLAQUE, ADDRESS_FULL: ADDRESS_FULL
+  };
+})();
+</script>
+</body>
+</html>
