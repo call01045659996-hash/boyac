@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b120a">
+<title>체질 안내 · 경동건강원</title>
+<meta name="description" content="사상체질(태양인·소양인·태음인·소음인)과 팔상체질(8체질) 안내 — 체형·얼굴·성격, 잘 맞는 음식과 줄일 음식, 생활·보양 팁을 경동건강원이 정성껏 정리했습니다.">
+<meta property="og:title" content="체질 안내 · 경동건강원">
+<meta property="og:description" content="내 몸의 결을 아는 첫걸음 — 사상체질 네 가지와 8체질, 체질별 식탁과 생활 팁을 살펴보세요.">
+<meta property="og:url" content="https://01045659996.com/chejil.html">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+  경동건강원 체질 안내 — 한옥 홈페이지(01045659996.com)와 같은 한지·먹·놋쇠 결.
+  바탕 한지(#f3e8cf), 글자 먹(#2a1c11), 황토(#8c4a1a), 놋쇠(#7a5316), 붉은 낙관(#9c2f1c).
+*/
+:root{
+  color-scheme: light;
+  --hanji:#f3e8cf;
+  --hanji-hi:#fbf4e3;
+  --hanji-lo:#eadbb9;
+  --ink:#2a1c11;
+  --ink-soft:#5b4632;
+  --ink-faint:#6f5a42;
+  --ochre:#8c4a1a;
+  --brass:#7a5316;
+  --brass-bright:#e3b158;
+  --wood:#3a2313;
+  --wood-deep:#22150b;
+  --seal:#9c2f1c;
+  --line:#cdb789;
+  --line-soft:#e2d2ac;
+  --card:#fbf4e4;
+  --sans:"Noto Sans KR", Pretendard, "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+  --serif:"Noto Serif KR", Hahmlet, "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+}
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0; padding:0;
+  font-family:var(--sans);
+  font-size:16px; line-height:1.6;
+  color:var(--ink);
+  background-color:var(--hanji);
+  background-image:
+    radial-gradient(120% 56% at 50% 0%, rgba(255, 247, 222, .8), rgba(255, 247, 222, 0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:no-repeat, repeat;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  word-break:keep-all;
+}
+a{ color:inherit; }
+button{ font:inherit; color:inherit; }
+img{ max-width:100%; }
+:focus-visible{ outline:2px solid var(--brass); outline-offset:2px; }
+
+/* 체질별 강조색 */
+.acc-taeyang{ --acc:#9c2f1c; --acc-soft:#f3dcd2; --acc-ink:#7c2213; }
+.acc-soyang{ --acc:#b4621f; --acc-soft:#f6e2c9; --acc-ink:#8a4712; }
+.acc-taeeum{ --acc:#556b34; --acc-soft:#e3e8d0; --acc-ink:#415227; }
+.acc-soeum{ --acc:#3f5e73; --acc-soft:#d8e2e9; --acc-ink:#2f4758; }
+
+/* ---------- 상단 바 ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:rgba(243, 232, 207, .93);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(150, 120, 70, .38);
+}
+.topbar-inner{
+  max-width:900px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.back-link{
+  display:inline-flex; align-items:center; gap:5px;
+  min-height:40px; padding:0 12px 0 10px; border-radius:999px;
+  border:1px solid #b99e6d; background:var(--hanji-hi);
+  color:var(--ink); font-weight:700; font-size:14px; line-height:1;
+  text-decoration:none; letter-spacing:.01em; white-space:nowrap;
+  box-shadow:0 2px 6px -3px rgba(60,36,12,.35);
+  -webkit-tap-highlight-color:transparent;
+}
+.back-link svg{ width:16px; height:16px; flex:0 0 16px; color:var(--ochre); }
+.back-link:active{ background:var(--hanji-lo); transform:translateY(1px); }
+.brand{ display:flex; flex-direction:column; align-items:flex-end; gap:1px; text-decoration:none; min-width:0; }
+.brand-sub{ font-size:10.5px; letter-spacing:.08em; color:var(--ink-faint); white-space:nowrap; }
+.brand-name{
+  font-family:var(--serif); font-weight:900; font-size:16.5px;
+  letter-spacing:.04em; color:var(--ink); white-space:nowrap;
+}
+@media (max-width:370px){
+  .brand-sub{ display:none; }
+  .brand-name{ font-size:15px; }
+}
+
+/* ---------- 공통 ---------- */
+.wrap{ max-width:900px; margin:0 auto; padding:0 15px; }
+
+.hero{ position:relative; padding:26px 2px 4px; }
+.hero-kicker{
+  margin:0 0 8px; font-size:13px; font-weight:700; line-height:1.4;
+  color:var(--ochre); letter-spacing:.08em;
+}
+.hero-title{
+  margin:0 0 12px; font-family:var(--serif); font-weight:900;
+  font-size:clamp(27px, 8vw, 40px); line-height:1.26; letter-spacing:-.005em;
+  color:var(--ink); padding-right:58px;
+}
+.hero-sub{
+  margin:0; font-size:15.5px; line-height:1.72; color:var(--ink-soft);
+  max-width:660px;
+}
+.seal{
+  position:absolute; top:30px; right:4px;
+  width:50px; height:50px; padding:4px;
+  display:grid; grid-template-columns:1fr 1fr; place-items:center;
+  border:2.5px solid var(--seal); border-radius:7px;
+  color:var(--seal); font-family:var(--serif); font-weight:900; font-size:14px; line-height:1;
+  transform:rotate(-5deg); opacity:.88; background:rgba(251,244,227,.35);
+  box-shadow:inset 0 0 0 1px rgba(156,47,28,.35);
+}
+.seal span{ display:block; }
+@media (max-width:370px){
+  .seal{ width:44px; height:44px; font-size:12.5px; top:26px; }
+  .hero-title{ padding-right:52px; }
+}
+
+/* 상단 안내 */
+.notice{
+  display:flex; align-items:flex-start; gap:10px;
+  margin:14px 0 0; padding:11px 13px;
+  border-radius:13px;
+  background:rgba(255, 248, 231, .78);
+  border:1px dashed #c6a667;
+}
+.notice-badge{
+  flex:none; margin-top:1px;
+  font-family:var(--serif); font-weight:900; font-size:11.5px; letter-spacing:.06em;
+  color:#fff6e3; background:var(--seal); border-radius:5px; padding:3px 6px; line-height:1.15;
+}
+.notice p{ margin:0; font-size:13px; line-height:1.6; color:var(--ink-soft); }
+
+/* ---------- 체질 탭 ---------- */
+.tabbar{
+  position:relative; margin:18px 0 14px; padding:6px;
+  display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px;
+  border-radius:18px;
+  background:linear-gradient(180deg, #3f2715 0%, #241408 100%);
+  border:1.5px solid #d9b060;
+  box-shadow:0 8px 20px -12px rgba(34,21,11,.65), inset 0 1px 0 rgba(247,220,160,.25);
+}
+.tab{
+  position:relative;
+  min-height:56px; padding:7px 4px 6px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  border-radius:12px; border:1.5px solid transparent; background:transparent;
+  color:#f0dcb2; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:background .16s ease, color .16s ease, transform .12s ease, box-shadow .16s ease;
+  font-family:var(--serif); font-weight:700; font-size:16.5px; line-height:1.15; letter-spacing:.02em;
+}
+.tab .tab-hanja{
+  font-family:var(--sans); font-weight:500; font-size:10.5px; line-height:1;
+  letter-spacing:.14em; opacity:.62;
+}
+.tab:hover{ background:rgba(255, 238, 205, .09); }
+.tab[aria-selected="true"]{
+  background:linear-gradient(180deg, #fbf4e3 0%, #f0dfba 100%);
+  color:var(--acc-ink);
+  border-color:var(--acc);
+  box-shadow:0 3px 9px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.9);
+  transform:translateY(-1px);
+}
+.tab[aria-selected="true"] .tab-hanja{ opacity:.72; }
+.tab[aria-selected="true"]::after{
+  content:""; position:absolute; left:50%; bottom:4px; transform:translateX(-50%);
+  width:22px; height:3px; border-radius:3px; background:var(--acc); opacity:.85;
+}
+@media (max-width:370px){
+  .tab{ font-size:15px; min-height:52px; }
+  .tab .tab-hanja{ font-size:9.5px; letter-spacing:.1em; }
+}
+
+/* ---------- 체질 패널 ---------- */
+.panel{ animation:panelIn .32s ease both; }
+@keyframes panelIn{ from{ opacity:0; transform:translateY(7px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .panel{ animation:none; } }
+
+.p-banner{
+  position:relative; overflow:hidden;
+  margin:0 0 12px; padding:17px 17px 15px;
+  border-radius:18px;
+  border:1px solid var(--line); border-left:6px solid var(--acc);
+  background:linear-gradient(135deg, var(--acc-soft) 0%, #fbf4e4 68%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 6px 16px -12px rgba(60,36,12,.5);
+}
+.p-watermark{
+  position:absolute; right:-4px; bottom:-26px;
+  font-family:var(--serif); font-weight:900; font-size:104px; line-height:1;
+  color:var(--acc); opacity:.085; pointer-events:none; letter-spacing:-.02em;
+}
+.p-tag{
+  display:inline-block; margin:0 0 6px; padding:4px 9px; border-radius:999px;
+  background:rgba(255,255,255,.62); border:1px solid var(--acc);
+  color:var(--acc-ink); font-size:11.5px; font-weight:700; letter-spacing:.06em; line-height:1.2;
+}
+.p-name{
+  margin:0 0 4px; font-family:var(--serif); font-weight:900;
+  font-size:clamp(28px, 7.4vw, 36px); line-height:1.2; color:var(--ink); letter-spacing:.02em;
+}
+.p-name span{
+  font-weight:600; font-size:.46em; color:var(--acc-ink); opacity:.72;
+  margin-left:6px; letter-spacing:.06em;
+}
+.p-lead{
+  margin:0; font-family:var(--serif); font-weight:600;
+  font-size:clamp(16px, 4.2vw, 18.5px); line-height:1.5; color:var(--acc-ink);
+}
+.p-intro{
+  margin:0 2px 4px; font-size:14.5px; line-height:1.72; color:var(--ink-soft);
+}
+
+/* 섹션 제목 */
+.sec-title{
+  display:flex; align-items:center; gap:9px;
+  margin:22px 2px 10px; font-family:var(--serif); font-weight:900;
+  font-size:19.5px; line-height:1.35; color:var(--ink); letter-spacing:.01em;
+}
+.sec-title::before{
+  content:""; flex:none; width:5px; height:19px; border-radius:2px;
+  background:linear-gradient(180deg, var(--acc), #e3b158);
+  box-shadow:0 0 0 1px rgba(120,80,30,.18);
+}
+
+/* 한눈에 특징 카드 */
+.feature-grid{ display:grid; grid-template-columns:1fr; gap:10px; }
+.f-card{
+  padding:14px 14px 13px;
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 5px 12px -9px rgba(60,36,12,.45);
+}
+.f-head{ display:flex; align-items:center; gap:8px; }
+.f-ico{
+  flex:none; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center;
+  background:var(--acc-soft); color:var(--acc-ink); border:1px solid rgba(120,90,45,.25);
+}
+.f-ico svg{ width:18px; height:18px; display:block; }
+.f-label{ font-family:var(--serif); font-weight:700; font-size:16.5px; color:var(--ink); letter-spacing:.02em; }
+.f-text{ margin:9px 0 0; font-size:14.3px; line-height:1.68; color:var(--ink-soft); }
+
+/* 식탁 카드 */
+.food-grid{ display:grid; grid-template-columns:1fr; gap:12px; }
+.food-card{
+  --fc:#4f6b34; --fc-bg:#e9efd9; --fc-ink:#3c5327;
+  padding:15px 15px 8px;
+  background:var(--card); border:1px solid var(--line); border-top:4px solid var(--fc); border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 5px 12px -9px rgba(60,36,12,.45);
+}
+.food-card.limit{ --fc:#9c4a2a; --fc-bg:#f6e1d7; --fc-ink:#84371b; }
+.fc-head{ display:flex; align-items:center; gap:9px; }
+.fc-badge{
+  flex:none; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; background:var(--fc-bg); color:var(--fc-ink);
+  border:1px solid rgba(120,90,45,.22);
+}
+.fc-badge svg{ width:16px; height:16px; display:block; }
+.fc-head h4{
+  margin:0; font-family:var(--serif); font-weight:900; font-size:18px;
+  color:var(--fc-ink); letter-spacing:.02em;
+}
+.fc-sub{ margin:4px 0 6px 39px; font-size:12.5px; line-height:1.4; color:var(--ink-faint); }
+.food-group{ padding:9px 0 8px; border-top:1px dashed var(--line-soft); }
+.food-group:first-of-type{ border-top:0; }
+.fg-label{
+  display:inline-block; margin-bottom:2px;
+  font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--fc-ink);
+}
+.fg-items{ margin:0; font-size:14.5px; line-height:1.66; color:var(--ink); }
+.food-note{
+  margin:2px 2px 0; padding:8px 10px; border-radius:10px;
+  background:rgba(255,248,231,.7); border:1px dashed #c6a667;
+  font-size:12.5px; line-height:1.55; color:var(--ink-faint);
+}
+
+/* 생활·보양 팁 */
+.tip-list{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.tip{
+  display:flex; align-items:flex-start; gap:10px;
+  padding:12px 14px 11px;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+.tip .num{
+  flex:none; width:24px; height:24px; margin-top:1px; border-radius:50%;
+  display:grid; place-items:center;
+  background:var(--acc-soft); color:var(--acc-ink);
+  font-family:var(--serif); font-weight:900; font-size:12.5px; line-height:1;
+  border:1px solid rgba(120,90,45,.22);
+}
+.tip p{ margin:0; font-size:14.5px; line-height:1.68; color:var(--ink); }
+
+.rx-strip{
+  display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap;
+  margin-top:10px; padding:11px 13px;
+  border-radius:13px; background:rgba(251, 244, 227, .72);
+  border:1px solid var(--line-soft);
+}
+.rx-label{
+  flex:none; padding:3px 8px; border-radius:999px;
+  background:var(--acc-soft); color:var(--acc-ink);
+  font-size:11.5px; font-weight:700; letter-spacing:.04em; line-height:1.35;
+}
+.rx-strip p{ margin:0; flex:1 1 220px; font-size:13.3px; line-height:1.62; color:var(--ink-soft); }
+
+/* 8체질 접기 카드 */
+.sub8{
+  margin-top:14px; border-radius:16px; overflow:hidden;
+  background:var(--card); border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 5px 12px -9px rgba(60,36,12,.42);
+}
+.sub8 summary{
+  list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  display:flex; align-items:center; gap:10px;
+  padding:13px 15px;
+  background:linear-gradient(180deg, #fbf4e3 0%, #f1e3c4 100%);
+}
+.sub8 summary::-webkit-details-marker{ display:none; }
+.sum-txt{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.sum-title{ font-family:var(--serif); font-weight:900; font-size:16.5px; line-height:1.35; color:var(--ink); letter-spacing:.01em; }
+.sum-sub{ font-size:12.3px; line-height:1.35; color:var(--ink-faint); }
+.chev{
+  flex:none; margin-left:auto; width:28px; height:28px; border-radius:50%;
+  display:grid; place-items:center;
+  border:1px solid var(--line); background:rgba(255,252,244,.7); color:var(--ochre);
+  transition:transform .2s ease;
+}
+.chev svg{ width:14px; height:14px; display:block; }
+.sub8[open] .chev{ transform:rotate(180deg); }
+.sub8-body{ padding:2px 14px 15px; border-top:1px dashed var(--line-soft); }
+.sub8-intro{ margin:11px 2px 12px; font-size:13.4px; line-height:1.66; color:var(--ink-soft); }
+.e8-grid{ display:grid; grid-template-columns:1fr; gap:11px; }
+.e8-card{
+  padding:13px 13px 12px; border-radius:14px;
+  background:#fffaf0; border:1px solid var(--line); border-top:3px solid var(--acc);
+}
+.e8-top{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.e8-num{
+  padding:2px 7px; border-radius:999px; font-size:11px; font-weight:700; line-height:1.35;
+  background:var(--acc-soft); color:var(--acc-ink); letter-spacing:.03em;
+}
+.e8-name{ font-family:var(--serif); font-weight:900; font-size:19px; color:var(--acc-ink); letter-spacing:.02em; }
+.e8-line{ margin:6px 0 0; font-size:13.3px; line-height:1.58; color:var(--ink-soft); }
+.e8-row{ margin-top:9px; padding-top:8px; border-top:1px dashed var(--line-soft); }
+.e8-k{ display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.03em; }
+.e8-k.good{ color:#3c5327; }
+.e8-k.bad{ color:#84371b; }
+.e8-v{ margin:2px 0 0; font-size:13.6px; line-height:1.62; color:var(--ink); }
+
+/* 상담 CTA */
+.cta{
+  position:relative; overflow:hidden;
+  margin-top:18px; padding:18px 17px 16px; border-radius:20px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(227,177,88,.2), rgba(227,177,88,0) 55%),
+    linear-gradient(160deg, #3f2715 0%, #22150b 100%);
+  border:1.5px solid #d9b060;
+  box-shadow:0 12px 26px -16px rgba(0,0,0,.65), inset 0 1px 0 rgba(247,220,160,.22);
+  color:#f6e7c6;
+}
+.cta-kicker{ margin:0; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--brass-bright); }
+.cta-title{
+  margin:5px 0 7px; font-family:var(--serif); font-weight:700;
+  font-size:clamp(19px, 5vw, 23px); line-height:1.4; color:#fff3d8; letter-spacing:.01em;
+}
+.cta-text{ margin:0 0 14px; font-size:14px; line-height:1.7; color:#dcc9a3; }
+.cta-btns{ display:grid; grid-template-columns:1fr; gap:8px; }
+.btn-tel, .btn-kakao{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:50px; padding:0 12px; border-radius:13px;
+  font-weight:800; font-size:15px; line-height:1.2; text-decoration:none; letter-spacing:.01em;
+  -webkit-tap-highlight-color:transparent; text-align:center;
+}
+.btn-tel{
+  background:linear-gradient(180deg, #ffeab9 0%, #e0ad52 100%);
+  color:#2a1c11; border:1.5px solid #f8e4ae;
+  box-shadow:0 5px 12px -4px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.btn-tel svg{ width:18px; height:18px; flex:0 0 18px; }
+.btn-kakao{
+  background:#fee500; color:#3b1e1e; border:1.5px solid #ffe94a;
+  box-shadow:0 5px 12px -4px rgba(0,0,0,.4);
+}
+.btn-kakao svg{ width:18px; height:18px; flex:0 0 18px; }
+.btn-tel:active, .btn-kakao:active{ transform:translateY(1px); filter:brightness(.98); }
+.cta-foot{
+  margin:12px 0 0; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 12px;
+  font-size:12.3px; line-height:1.5; color:#c1ab85; text-align:center;
+}
+
+/* ---------- 공통 안내 ---------- */
+.guide{ margin-top:34px; }
+.guide-title{
+  margin:0 0 6px; font-family:var(--serif); font-weight:900;
+  font-size:clamp(21px, 5.6vw, 26px); line-height:1.35; color:var(--ink); letter-spacing:.01em;
+}
+.guide-lead{ margin:0 2px 13px; font-size:14.5px; line-height:1.7; color:var(--ink-soft); }
+.g-grid{ display:grid; grid-template-columns:1fr; gap:10px; }
+.g-card{
+  padding:14px; border-radius:16px;
+  background:var(--card); border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 5px 12px -9px rgba(60,36,12,.42);
+}
+.g-head{ display:flex; align-items:center; gap:8px; }
+.g-ico{
+  flex:none; width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center; background:var(--hanji-lo); color:var(--ochre);
+  border:1px solid rgba(120,90,45,.25);
+}
+.g-ico svg{ width:17px; height:17px; display:block; }
+.g-card h3{ margin:0; font-family:var(--serif); font-weight:700; font-size:16.5px; color:var(--ink); letter-spacing:.02em; }
+.g-card p{ margin:8px 0 0; font-size:14.2px; line-height:1.68; color:var(--ink-soft); }
+.g-note{
+  margin-top:11px; padding:13px 14px; border-radius:14px;
+  background:rgba(255,248,231,.78); border:1px dashed #c6a667;
+  font-size:13.6px; line-height:1.68; color:var(--ink-soft);
+}
+.g-note strong{ color:var(--ochre); }
+
+.ethics{
+  margin-top:26px; padding:15px 15px 14px; border-radius:16px;
+  background:rgba(251,244,227,.7); border:1px solid var(--line-soft);
+}
+.ethics h2{
+  margin:0 0 7px; font-family:var(--serif); font-weight:900; font-size:16.5px;
+  color:var(--seal); letter-spacing:.02em;
+}
+.ethics p{ margin:0 0 7px; font-size:13.3px; line-height:1.68; color:var(--ink-soft); }
+.ethics p:last-child{ margin-bottom:0; }
+
+/* ---------- 꼬리말 ---------- */
+.foot{
+  margin-top:30px;
+  padding:22px 16px calc(34px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(150, 120, 70, .45);
+  display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center;
+}
+.foot-brand{ margin:0; font-family:var(--serif); font-weight:900; font-size:19px; letter-spacing:.08em; color:var(--ink); }
+.foot-sub{ margin:0; font-size:12.5px; letter-spacing:.02em; color:var(--ink-faint); }
+.foot-addr{ margin:2px 0 0; font-size:14px; color:var(--ink-soft); }
+.foot-tel{ margin:0; font-size:15px; color:var(--ink-soft); }
+.foot-tel a{ color:var(--ochre); font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.foot-actions{ display:flex; gap:8px; margin-top:9px; flex-wrap:wrap; justify-content:center; }
+.ghost{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; padding:0 15px; border-radius:11px;
+  border:1px solid #b99e6d; background:var(--hanji-hi); color:var(--ink);
+  font-weight:700; font-size:14.5px; line-height:1; text-decoration:none; letter-spacing:.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.ghost:active{ background:var(--hanji-lo); transform:translateY(1px); }
+.foot-note{ margin:10px 0 0; font-size:12.3px; line-height:1.6; color:var(--ink-faint); }
+
+/* ---------- 모바일 하단 빠른 상담 ---------- */
+.quickbar{ display:none; }
+@media (max-width:719px){
+  body{ padding-bottom:76px; }
+  .quickbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    display:grid; grid-template-columns:1fr 1fr; gap:8px;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(30, 18, 8, .94);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-top:1.5px solid rgba(245, 208, 128, .55);
+    box-shadow:0 -8px 20px rgba(0,0,0,.35);
+  }
+  .qb-tel, .qb-kakao{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    min-height:46px; border-radius:12px;
+    font-weight:800; font-size:14.5px; line-height:1; text-decoration:none; letter-spacing:.01em;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .qb-tel{ background:linear-gradient(180deg,#ffeab9,#e0ad52); color:#2a1c11; border:1.5px solid #f8e4ae; }
+  .qb-kakao{ background:#fee500; color:#3b1e1e; border:1.5px solid #ffe94a; }
+  .qb-tel svg, .qb-kakao svg{ width:17px; height:17px; flex:0 0 17px; }
+}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width:720px){
+  .wrap{ padding:0 20px; }
+  .hero{ padding-top:34px; }
+  .feature-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .food-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .e8-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .cta-btns{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .g-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .tab{ min-height:62px; font-size:19px; }
+  .tab .tab-hanja{ font-size:11.5px; }
+}
+
+/* 인쇄 */
+@media print{
+  .topbar, .quickbar, .tabbar, .cta-btns, .foot-actions{ display:none !important; }
+  .panel[hidden]{ display:block !important; }
+  body{ background:#fff; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="index.html" aria-label="경동건강원 홈으로 돌아가기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span>홈으로</span>
+    </a>
+    <a class="brand" href="index.html" aria-label="경동건강원 홈페이지">
+      <span class="brand-sub">3대를 이은 45년 전통 · 부평종합시장</span>
+      <span class="brand-name">경동건강원 체질 안내</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <p class="hero-kicker">사상체질 · 팔체질 안내</p>
+      <h1 class="hero-title">내 몸의 결을 아는<br>첫걸음, 체질 이야기</h1>
+      <div class="seal" aria-hidden="true"><span>체</span><span>질</span><span>안</span><span>내</span></div>
+      <p class="hero-sub">같은 보약도 체질에 따라 몸이 받아들이는 결이 다릅니다. 오래 이어 온 사상체질의 눈으로 몸의 성향을 살펴보고, 평소 식탁과 생활 습관을 어떻게 챙기면 좋은지 정성껏 정리했습니다. 아래에서 네 가지 체질을 하나씩 눌러 살펴보세요.</p>
+    </section>
+
+    <div class="notice" role="note">
+      <span class="notice-badge">안내</span>
+      <p>전통 체질론을 바탕으로 한 참고용 건강 안내이며, 의학적 진단·치료를 대신하지 않습니다. 체질에 맞는 보약 상담은 경동건강원에 문의해 주세요.</p>
+    </div>
+
+    <div class="tabbar" role="tablist" aria-label="사상체질 선택">
+      <button type="button" class="tab acc-taeyang" role="tab" id="tab-taeyang" data-id="taeyang" aria-controls="panel-taeyang" aria-selected="true" tabindex="0">
+        <span class="tab-name">태양인</span><span class="tab-hanja">太陽人</span>
+      </button>
+      <button type="button" class="tab acc-soyang" role="tab" id="tab-soyang" data-id="soyang" aria-controls="panel-soyang" aria-selected="false" tabindex="-1">
+        <span class="tab-name">소양인</span><span class="tab-hanja">少陽人</span>
+      </button>
+      <button type="button" class="tab acc-taeeum" role="tab" id="tab-taeeum" data-id="taeeum" aria-controls="panel-taeeum" aria-selected="false" tabindex="-1">
+        <span class="tab-name">태음인</span><span class="tab-hanja">太陰人</span>
+      </button>
+      <button type="button" class="tab acc-soeum" role="tab" id="tab-soeum" data-id="soeum" aria-controls="panel-soeum" aria-selected="false" tabindex="-1">
+        <span class="tab-name">소음인</span><span class="tab-hanja">少陰人</span>
+      </button>
+    </div>
+
+    <!-- ================= 태양인 ================= -->
+    <section class="panel acc-taeyang" id="panel-taeyang" role="tabpanel" aria-labelledby="tab-taeyang" tabindex="0">
+      <div class="p-banner">
+        <span class="p-watermark" aria-hidden="true">太陽</span>
+        <p class="p-tag">사상체질 · 태양인</p>
+        <h2 class="p-name">태양인 <span>太陽人</span></h2>
+        <p class="p-lead">불처럼 기운이 위로 타오르는, 드물고 강한 체질</p>
+      </div>
+      <p class="p-intro">전체 인구의 5% 안팎으로 드문 태양인은 머리가 맑고 추진력이 강해요. 다만 기운이 위로만 치솟기 쉬워 허리와 아랫배(생식·비뇨기 쪽)가 약한 편이라, 기운을 아래로 가라앉혀 주는 담백한 식사와 느긋한 생활이 무엇보다 잘 맞습니다.</p>
+
+      <h3 class="sec-title">한눈에 보는 태양인</h3>
+      <div class="feature-grid">
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 8.5v6M12 10.5l-4 2.5M12 10.5l4 2.5M12 14.5l-3 6M12 14.5l3 6"/></svg></span>
+            <span class="f-label">체형</span>
+          </div>
+          <p class="f-text">상체와 척추 주변이 튼튼하고 근육질이에요. 머리가 큰 편에 턱선이 각지고, 허리는 잘록해 보이는 경우가 많아요. 오래 앉아 있기 힘들어해요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10.2h.01M15.5 10.2h.01M8.6 14.8c1 .9 2.1 1.4 3.4 1.4s2.4-.5 3.4-1.4"/></svg></span>
+            <span class="f-label">얼굴</span>
+          </div>
+          <p class="f-text">얼굴이 큰 편이고 턱과 목이 발달했어요. 이마가 넓고 눈이 빛나며, 강하고 위압적인 인상이 특징이에요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.7 12 20 12 20z"/></svg></span>
+            <span class="f-label">성격</span>
+          </div>
+          <p class="f-text">추진력과 리더십이 강한 혁명가형이에요. 독창적이고 과단성이 있지만, 속에 쌓인 화가 터져 쉽게 화를 내기도 해요.</p>
+        </div>
+      </div>
+
+      <h3 class="sec-title">태양인의 식탁</h3>
+      <div class="food-grid">
+        <div class="food-card good">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h4>잘 맞는 음식</h4>
+          </div>
+          <p class="fc-sub">담백하고 푸른 결의 음식이 몸을 편하게 해요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 콩</span><p class="fg-items">쌀 · 보리 · 메밀 · 통밀 · 검은콩 · 검은깨 · 들깨</p></div>
+          <div class="food-group"><span class="fg-label">채소</span><p class="fg-items">배추 · 양배추 · 푸른 잎 상추 · 케일 · 취나물 · 가지 · 오이 · 토마토</p></div>
+          <div class="food-group"><span class="fg-label">해조 · 생선</span><p class="fg-items">김 · 미역 · 다시마 · 새우 · 조개 · 게 · 굴 · 오징어 · 고등어</p></div>
+          <div class="food-group"><span class="fg-label">과일 · 차</span><p class="fg-items">배 · 감 · 곶감 · 포도 · 귤 · 오렌지 · 복숭아 · 살구 · 녹차</p></div>
+        </div>
+        <div class="food-card limit">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12h11"/></svg></span>
+            <h4>줄이거나 피하면 좋은 음식</h4>
+          </div>
+          <p class="fc-sub">기름지고 뜨거운 기운이 위로 치솟게 해요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 단맛</span><p class="fg-items">찹쌀 · 차조 · 수수 · 흰 밀가루 · 흰 설탕 · 꿀</p></div>
+          <div class="food-group"><span class="fg-label">고기 · 유제품</span><p class="fg-items">육류 전반 · 우유 · 요거트 · 계란 · 기름진 음식</p></div>
+          <div class="food-group"><span class="fg-label">뿌리채소</span><p class="fg-items">무 · 당근 · 도라지 · 더덕 · 연근</p></div>
+          <div class="food-group"><span class="fg-label">과일 · 기호품</span><p class="fg-items">사과 · 밤 · 대추 · 호두 · 인삼 · 녹용 · 홍차 · 커피 · 술</p></div>
+        </div>
+      </div>
+      <p class="food-note">음식 목록은 전통 체질 음식표를 바탕으로 손님께 이해하기 쉽게 묶어 다시 정리한 것입니다. 체질 음식표는 학파와 시대에 따라 조금씩 다를 수 있어요.</p>
+
+      <h3 class="sec-title">생활 · 보양 팁</h3>
+      <ol class="tip-list">
+        <li class="tip"><span class="num">1</span><p>기운이 위로 오르기 쉬워 마음이 급해지고 화가 나기 쉬워요. 숨을 길게 내쉬며 가라앉히는 시간을 하루 몇 번 가져 주세요.</p></li>
+        <li class="tip"><span class="num">2</span><p>허리와 아랫배가 약한 체질이에요. 아랫배를 따뜻하게 하고, 밤샘과 과로, 오래 서 있는 일은 피해 주세요.</p></li>
+        <li class="tip"><span class="num">3</span><p>기름지고 뜨거운 음식보다 담백한 채소·해조·메밀 위주의 식사가 잘 맞아요. 저녁은 가볍게, 늦은 밤 술은 삼가요.</p></li>
+        <li class="tip"><span class="num">4</span><p>가벼운 걷기와 복식호흡으로 기운을 아래로 내려 주면 좋아요. 머리보다 발끝에 마음을 두는 산책이 특히 잘 맞습니다.</p></li>
+        <li class="tip"><span class="num">5</span><p>간과 눈, 소화기 쪽을 살뜰히 챙겨 주세요. 눈이 자주 피로하거나 신트림이 잦다면 무리하지 말고 상담해 보세요.</p></li>
+      </ol>
+      <div class="rx-strip">
+        <span class="rx-label">자주 함께해 온 약재</span>
+        <p>오가피 · 모과 · 송절 등이 예로부터 태양인에게 자주 쓰여 온 약재예요. 약재는 반드시 한의사 진단과 처방을 거쳐 드세요.</p>
+      </div>
+
+      <details class="sub8">
+        <summary>
+          <span class="sum-txt">
+            <span class="sum-title">팔상체질(8체질)로 더 들여다보기</span>
+            <span class="sum-sub">같은 태양인 안의 두 갈래 — 금음인 · 금양인</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sub8-body">
+          <p class="sub8-intro">사상체질이 네 뿌리라면, 팔상체질은 장부의 기운이 과한 쪽(실)과 부족한 쪽(허)을 함께 살펴 뿌리마다 두 갈래로 나눈 것이에요. 같은 태양인이라도 식성과 몸의 균형이 조금씩 달라요.</p>
+          <div class="e8-grid">
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">태양인 Ⅰ형</span><span class="e8-name">금음인</span></div>
+              <p class="e8-line">대장의 기운이 강한 쪽 — 대장을 덜어 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">메밀 · 쌀 · 조개류 · 생선 · 푸른 채소 · 김 · 미역 · 포도 · 귤 · 복숭아</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">육류 · 기름 · 밀가루 · 콩 · 우유 · 설탕 · 커피 · 멜론 · 밤 · 도라지 · 무 · 당근 · 마늘 · 녹용</p></div>
+            </div>
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">태양인 Ⅱ형</span><span class="e8-name">금양인</span></div>
+              <p class="e8-line">간이 약한 쪽 — 간을 채워 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">조개류 · 쌀 · 메밀 · 보리 · 팥 · 달걀흰자 · 오이 · 배추 · 푸른 채소 · 고등어 · 갈치 · 게 · 새우 · 포도 · 딸기 · 바나나</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">육류 · 기름 · 술 · 밀가루 · 고추 · 마늘 · 설탕 · 무 · 당근 · 도라지 · 밤 · 사과 · 달걀노른자 · 녹용 · 인삼</p></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="cta">
+        <p class="cta-kicker">경동건강원 보약 상담</p>
+        <p class="cta-title">태양인에 맞는 보약, 함께 살펴 드려요</p>
+        <p class="cta-text">같은 보약도 체질에 따라 약재의 배합이 달라집니다. 몸이 불편한 곳이 있거나 보약을 생각 중이시라면 편하게 문의해 주세요. 3대를 이은 부평종합시장 경동건강원이 정성껏 답해 드립니다.</p>
+        <div class="cta-btns">
+          <a class="btn-tel" href="tel:01045659996"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5v3a1.5 1.5 0 0 1-1.7 1.5C10.8 19.2 4.8 13.2 4 5.7A1.5 1.5 0 0 1 5.5 4z"/></svg>전화 상담 · 010-4565-9996</a>
+          <a class="btn-kakao" href="https://pf.kakao.com/_jTFEG/chat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3 5.2l-.7 3 3.2-1.7c.8.2 1.6.3 2.5.3 4.4 0 8-2.9 8-6.4s-3.6-6.8-8-6.8z"/></svg>카톡 상담 바로가기</a>
+        </div>
+        <p class="cta-foot"><span>부평종합시장 안</span><span>인천 부평구 부흥로316번길 38-9</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 소양인 ================= -->
+    <section class="panel acc-soyang" id="panel-soyang" role="tabpanel" aria-labelledby="tab-soyang" tabindex="0" hidden>
+      <div class="p-banner">
+        <span class="p-watermark" aria-hidden="true">少陽</span>
+        <p class="p-tag">사상체질 · 소양인</p>
+        <h2 class="p-name">소양인 <span>少陽人</span></h2>
+        <p class="p-lead">해처럼 밝고 활발한, 몸에 열이 많은 체질</p>
+      </div>
+      <p class="p-intro">소양인은 하루가 즐겁고 사람을 잘 챙기는 편이에요. 소화력이 좋고 활동적이지만 몸에 열이 많고 신장·방광 쪽이 약한 편이라, 열을 시원하게 식혀 주는 식사와 충분한 수분, 규칙적인 잠이 잘 맞습니다.</p>
+
+      <h3 class="sec-title">한눈에 보는 소양인</h3>
+      <div class="feature-grid">
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 8.5v6M12 10.5l-4 2.5M12 10.5l4 2.5M12 14.5l-3 6M12 14.5l3 6"/></svg></span>
+            <span class="f-label">체형</span>
+          </div>
+          <p class="f-text">어깨와 가슴이 넓고 상체가 발달했어요. 반대로 엉덩이와 다리는 가늘고 하체가 약한 편이에요. 걸음이 가볍고 경쾌한 인상이에요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10.2h.01M15.5 10.2h.01M8.6 14.8c1 .9 2.1 1.4 3.4 1.4s2.4-.5 3.4-1.4"/></svg></span>
+            <span class="f-label">얼굴</span>
+          </div>
+          <p class="f-text">어깨와 가슴에 비해 얼굴은 작은 편이에요. 턱이 갸름한 역삼각형에 앞뒤로 긴 얼굴, 눈매가 날카롭고 아랫입술이 얇으며 날렵한 인상이에요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.7 12 20 12 20z"/></svg></span>
+            <span class="f-label">성격</span>
+          </div>
+          <p class="f-text">외향적이고 명랑하며 재치가 넘쳐요. 배우는 것이 빠르고 판단도 빠르지만, 성질이 급해 수습이 약하고 끈기가 부족할 때가 있어요.</p>
+        </div>
+      </div>
+
+      <h3 class="sec-title">소양인의 식탁</h3>
+      <div class="food-grid">
+        <div class="food-card good">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h4>잘 맞는 음식</h4>
+          </div>
+          <p class="fc-sub">몸의 열을 시원하게 눌러 주는 음식이 좋아요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 콩</span><p class="fg-items">쌀 · 보리 · 녹두 · 검은팥 · 메밀 · 들깨 · 땅콩</p></div>
+          <div class="food-group"><span class="fg-label">채소</span><p class="fg-items">배추 · 푸른 잎 채소 · 시금치 · 열무 · 미나리 · 오이 · 무 · 연근 · 토란 · 우엉 · 가지 · 호박 · 마늘</p></div>
+          <div class="food-group"><span class="fg-label">고기 · 생선</span><p class="fg-items">돼지고기 · 소고기 · 계란 · 어패류 대부분</p></div>
+          <div class="food-group"><span class="fg-label">과일</span><p class="fg-items">배 · 감 · 포도 · 참외 · 수박 · 딸기 · 멜론 · 바나나 · 파인애플</p></div>
+        </div>
+        <div class="food-card limit">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12h11"/></svg></span>
+            <h4>줄이거나 피하면 좋은 음식</h4>
+          </div>
+          <p class="fc-sub">열을 더 돋우거나 몸을 무겁게 하는 음식이에요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 뿌리</span><p class="fg-items">찹쌀 · 차조 · 수수 · 흰 밀가루 · 감자 · 고구마 · 현미 · 옥수수</p></div>
+          <div class="food-group"><span class="fg-label">고기 · 해산물</span><p class="fg-items">닭고기 · 양고기 · 개고기 · 조기 · 미역 · 김 · 다시마</p></div>
+          <div class="food-group"><span class="fg-label">매운 양념</span><p class="fg-items">파 · 양파 · 생강 · 카레 · 후추 · 겨자</p></div>
+          <div class="food-group"><span class="fg-label">과일 · 기호품</span><p class="fg-items">사과 · 귤 · 오렌지 · 레몬 · 밤 · 대추 · 호두 · 인삼 · 녹용 · 꿀 · 술</p></div>
+        </div>
+      </div>
+      <p class="food-note">음식 목록은 전통 체질 음식표를 바탕으로 손님께 이해하기 쉽게 묶어 다시 정리한 것입니다. 체질 음식표는 학파와 시대에 따라 조금씩 다를 수 있어요.</p>
+
+      <h3 class="sec-title">생활 · 보양 팁</h3>
+      <ol class="tip-list">
+        <li class="tip"><span class="num">1</span><p>몸에 열이 많고 땀은 적은 편이에요. 물을 자주 마시고, 시원한 성격의 채소·과일·해물이 잘 맞아요.</p></li>
+        <li class="tip"><span class="num">2</span><p>기운이 위로 모이기 쉬워요. 늦은 밤 과로와 매운 자극식, 뜨거운 방에서의 오랜 땀은 피해 주세요.</p></li>
+        <li class="tip"><span class="num">3</span><p>신장·방광 쪽이 약한 편이라 허리를 다치지 않게 조심하고, 오래 앉아 있기보다 가볍게 움직여 주세요.</p></li>
+        <li class="tip"><span class="num">4</span><p>인삼·녹용·꿀·생강처럼 따뜻한 보약은 체질에 따라 오히려 부담이 될 수 있어 꼭 상담 후에 드세요.</p></li>
+        <li class="tip"><span class="num">5</span><p>여름 더위를 특히 타는 체질이에요. 한낮 야외 활동을 줄이고, 규칙적인 수면으로 열을 가라앉혀 주세요.</p></li>
+      </ol>
+      <div class="rx-strip">
+        <span class="rx-label">자주 함께해 온 약재</span>
+        <p>석고 · 지모 · 숙지황 · 목통 등이 예로부터 소양인에게 자주 쓰여 온 약재예요. 약재는 반드시 한의사 진단과 처방을 거쳐 드세요.</p>
+      </div>
+
+      <details class="sub8">
+        <summary>
+          <span class="sum-txt">
+            <span class="sum-title">팔상체질(8체질)로 더 들여다보기</span>
+            <span class="sum-sub">같은 소양인 안의 두 갈래 — 토음인 · 토양인</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sub8-body">
+          <p class="sub8-intro">사상체질이 네 뿌리라면, 팔상체질은 장부의 기운이 과한 쪽(실)과 부족한 쪽(허)을 함께 살펴 뿌리마다 두 갈래로 나눈 것이에요. 같은 소양인이라도 식성과 몸의 균형이 조금씩 달라요.</p>
+          <div class="e8-grid">
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">소양인 Ⅰ형</span><span class="e8-name">토음인</span></div>
+              <p class="e8-line">위의 기운이 강한 쪽 — 위를 덜어 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">쌀 · 보리 · 팥 · 배추 · 오이 · 돼지고기 · 계란 · 조개류 · 생굴 · 게 · 새우 · 감 · 배 · 참외 · 파인애플 · 바나나 · 딸기 · 포도</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">찹쌀 · 감자 · 고구마 · 미역 · 닭고기 · 양고기 · 후추 · 겨자 · 계피 · 카레 · 파 · 생강 · 사과 · 귤 · 오렌지 · 인삼 · 벌꿀</p></div>
+            </div>
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">소양인 Ⅱ형</span><span class="e8-name">토양인</span></div>
+              <p class="e8-line">신장이 약한 쪽 — 신장을 채워 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">쌀 · 보리 · 밀가루 · 콩 · 팥 · 배추 · 무 · 오이 · 당근 · 소고기 · 돼지고기 · 계란 · 생굴 · 새우 · 게 · 마늘 · 배 · 감 · 참외 · 수박 · 딸기 · 바나나</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">찹쌀 · 차조 · 감자 · 파 · 미역 · 김 · 닭고기 · 후추 · 겨자 · 계피 · 카레 · 생강 · 참기름 · 사과 · 귤 · 오렌지 · 인삼 · 벌꿀 · 설탕</p></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="cta">
+        <p class="cta-kicker">경동건강원 보약 상담</p>
+        <p class="cta-title">소양인에 맞는 보약, 함께 살펴 드려요</p>
+        <p class="cta-text">같은 보약도 체질에 따라 약재의 배합이 달라집니다. 몸이 불편한 곳이 있거나 보약을 생각 중이시라면 편하게 문의해 주세요. 3대를 이은 부평종합시장 경동건강원이 정성껏 답해 드립니다.</p>
+        <div class="cta-btns">
+          <a class="btn-tel" href="tel:01045659996"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5v3a1.5 1.5 0 0 1-1.7 1.5C10.8 19.2 4.8 13.2 4 5.7A1.5 1.5 0 0 1 5.5 4z"/></svg>전화 상담 · 010-4565-9996</a>
+          <a class="btn-kakao" href="https://pf.kakao.com/_jTFEG/chat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3 5.2l-.7 3 3.2-1.7c.8.2 1.6.3 2.5.3 4.4 0 8-2.9 8-6.4s-3.6-6.8-8-6.8z"/></svg>카톡 상담 바로가기</a>
+        </div>
+        <p class="cta-foot"><span>부평종합시장 안</span><span>인천 부평구 부흥로316번길 38-9</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 태음인 ================= -->
+    <section class="panel acc-taeeum" id="panel-taeeum" role="tabpanel" aria-labelledby="tab-taeeum" tabindex="0" hidden>
+      <div class="p-banner">
+        <span class="p-watermark" aria-hidden="true">太陰</span>
+        <p class="p-tag">사상체질 · 태음인</p>
+        <h2 class="p-name">태음인 <span>太陰人</span></h2>
+        <p class="p-lead">대지처럼 든든하고 묵묵한, 땀을 잘 내는 체질</p>
+      </div>
+      <p class="p-intro">태음인은 한자리에 오래 앉아 있어도 끈기 있게 해내는 든든한 사람이에요. 폐·심장·대장·피부가 약한 편이라 땀을 시원하게 내 주고, 술과 기름진 야식을 줄이며, 변비와 체중을 잘 챙기는 것이 건강의 열쇠입니다.</p>
+
+      <h3 class="sec-title">한눈에 보는 태음인</h3>
+      <div class="feature-grid">
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 8.5v6M12 10.5l-4 2.5M12 10.5l4 2.5M12 14.5l-3 6M12 14.5l3 6"/></svg></span>
+            <span class="f-label">체형</span>
+          </div>
+          <p class="f-text">골격과 근육이 발달하고 덩치가 큰 편이에요. 배와 엉덩이 둘레가 크고 피부가 두꺼워 살이 잘 찌는 편이지만, 듬직하고 튼튼해 보여요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10.2h.01M15.5 10.2h.01M8.6 14.8c1 .9 2.1 1.4 3.4 1.4s2.4-.5 3.4-1.4"/></svg></span>
+            <span class="f-label">얼굴</span>
+          </div>
+          <p class="f-text">얼굴이 둥글고 큰 편이며 코가 넓고 우뚝해요. 눈·코·입이 크고 입술이 두툼하며, 온순하고 선량해 보이는 인상이에요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.7 12 20 12 20z"/></svg></span>
+            <span class="f-label">성격</span>
+          </div>
+          <p class="f-text">인내심과 끈기가 강해 시작한 일은 끝까지 해내요. 속마음을 잘 드러내지 않고 고집이 세며, 움직이기보다 한자리에 머물고 싶어 해요.</p>
+        </div>
+      </div>
+
+      <h3 class="sec-title">태음인의 식탁</h3>
+      <div class="food-grid">
+        <div class="food-card good">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h4>잘 맞는 음식</h4>
+          </div>
+          <p class="fc-sub">든든하게 기운을 보태 주는 음식이 잘 맞아요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 콩</span><p class="fg-items">쌀 · 현미 · 통밀 · 찹쌀 · 차조 · 수수 · 흰콩 · 땅콩 · 감자 · 고구마</p></div>
+          <div class="food-group"><span class="fg-label">채소 · 두부</span><p class="fg-items">무 · 당근 · 도라지 · 더덕 · 연근 · 우엉 · 시금치 · 양배추 · 양파 · 생강 · 마늘 · 두부 · 콩나물 · 가지 · 호박</p></div>
+          <div class="food-group"><span class="fg-label">해조 · 고기</span><p class="fg-items">미역 · 김 · 다시마 · 소고기 · 닭고기 · 생선</p></div>
+          <div class="food-group"><span class="fg-label">과일 · 약재</span><p class="fg-items">사과 · 꿀 · 수박 · 밤 · 호두 · 잣 · 은행 · 녹용 · 산약</p></div>
+        </div>
+        <div class="food-card limit">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12h11"/></svg></span>
+            <h4>줄이거나 피하면 좋은 음식</h4>
+          </div>
+          <p class="fc-sub">몸을 무겁게 하고 땀과 순환을 막는 음식이에요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 콩</span><p class="fg-items">메밀 · 보리 · 흰 밀가루 · 검은콩 · 녹두 · 검은깨 · 들깨 · 흰 설탕</p></div>
+          <div class="food-group"><span class="fg-label">채소</span><p class="fg-items">배추 · 케일 · 유색 상추 · 미나리 · 셀러리 · 숙주나물</p></div>
+          <div class="food-group"><span class="fg-label">해산물</span><p class="fg-items">조개 · 게 · 새우 · 굴 · 오징어 · 낙지 · 갈치 · 고등어 · 꽁치 · 참치</p></div>
+          <div class="food-group"><span class="fg-label">과일 · 기호품</span><p class="fg-items">감 · 포도 · 대추 · 참외 · 멜론 · 초코렛 · 술</p></div>
+        </div>
+      </div>
+      <p class="food-note">음식 목록은 전통 체질 음식표를 바탕으로 손님께 이해하기 쉽게 묶어 다시 정리한 것입니다. 체질 음식표는 학파와 시대에 따라 조금씩 다를 수 있어요.</p>
+
+      <h3 class="sec-title">생활 · 보양 팁</h3>
+      <ol class="tip-list">
+        <li class="tip"><span class="num">1</span><p>땀을 많이 흘리는 것이 오히려 몸에 좋은 체질이에요. 걷기·등산·가벼운 유산소로 땀을 시원하게 내 주세요.</p></li>
+        <li class="tip"><span class="num">2</span><p>폐·심장·대장·피부가 약한 편이에요. 기관지가 건조하지 않게 챙기고, 변비가 생기지 않도록 물과 채소를 넉넉히 드세요.</p></li>
+        <li class="tip"><span class="num">3</span><p>술과 기름진 야식, 늦은 밤의 과식은 피해 주세요. 저녁은 가볍게, 식후 바로 눕지 않는 습관이 좋아요.</p></li>
+        <li class="tip"><span class="num">4</span><p>아침을 거르지 말고 천천히 꼭꼭 씹어 드세요. 체중이 늘면 혈압·중풍 위험도 함께 커지니 적정 체중을 지켜 주세요.</p></li>
+        <li class="tip"><span class="num">5</span><p>실내 공기를 자주 환기하고, 숨을 깊게 들이쉬는 호흡이나 노래 부르기로 폐와 기관지를 활짝 열어 주세요.</p></li>
+      </ol>
+      <div class="rx-strip">
+        <span class="rx-label">자주 함께해 온 약재</span>
+        <p>녹용 · 산약 · 행인 등이 예로부터 태음인에게 자주 쓰여 온 약재예요. 약재는 반드시 한의사 진단과 처방을 거쳐 드세요.</p>
+      </div>
+
+      <details class="sub8">
+        <summary>
+          <span class="sum-txt">
+            <span class="sum-title">팔상체질(8체질)로 더 들여다보기</span>
+            <span class="sum-sub">같은 태음인 안의 두 갈래 — 목음인 · 목양인</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sub8-body">
+          <p class="sub8-intro">사상체질이 네 뿌리라면, 팔상체질은 장부의 기운이 과한 쪽(실)과 부족한 쪽(허)을 함께 살펴 뿌리마다 두 갈래로 나눈 것이에요. 같은 태음인이라도 식성과 몸의 균형이 조금씩 달라요.</p>
+          <div class="e8-grid">
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">태음인 Ⅰ형</span><span class="e8-name">목음인</span></div>
+              <p class="e8-line">대장이 약한 쪽 — 대장을 채워 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">쌀 · 콩 · 밀가루 · 수수 · 두부 · 소고기 · 닭고기 · 우유 · 무 · 도라지 · 연근 · 밤 · 배 · 사과 · 잣 · 호두 · 은행 · 수박 · 마늘 · 녹용</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">술 · 조개류 · 메밀 · 고등어 · 갈치 · 게 · 새우 · 오징어 · 배추 · 초코렛</p></div>
+            </div>
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">태음인 Ⅱ형</span><span class="e8-name">목양인</span></div>
+              <p class="e8-line">간의 기운이 강한 쪽 — 간을 덜어 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">쌀 · 콩 · 밀가루 · 수수 · 두부 · 설탕 · 무 · 당근 · 도라지 · 연근 · 소고기 · 우유 · 계란 · 마늘 · 배 · 사과 · 수박 · 호두 · 잣 · 밤</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">술 · 조개류 · 고등어 · 갈치 · 게 · 새우 · 배추 · 코코아 · 초코렛</p></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="cta">
+        <p class="cta-kicker">경동건강원 보약 상담</p>
+        <p class="cta-title">태음인에 맞는 보약, 함께 살펴 드려요</p>
+        <p class="cta-text">같은 보약도 체질에 따라 약재의 배합이 달라집니다. 몸이 불편한 곳이 있거나 보약을 생각 중이시라면 편하게 문의해 주세요. 3대를 이은 부평종합시장 경동건강원이 정성껏 답해 드립니다.</p>
+        <div class="cta-btns">
+          <a class="btn-tel" href="tel:01045659996"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5v3a1.5 1.5 0 0 1-1.7 1.5C10.8 19.2 4.8 13.2 4 5.7A1.5 1.5 0 0 1 5.5 4z"/></svg>전화 상담 · 010-4565-9996</a>
+          <a class="btn-kakao" href="https://pf.kakao.com/_jTFEG/chat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3 5.2l-.7 3 3.2-1.7c.8.2 1.6.3 2.5.3 4.4 0 8-2.9 8-6.4s-3.6-6.8-8-6.8z"/></svg>카톡 상담 바로가기</a>
+        </div>
+        <p class="cta-foot"><span>부평종합시장 안</span><span>인천 부평구 부흥로316번길 38-9</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 소음인 ================= -->
+    <section class="panel acc-soeum" id="panel-soeum" role="tabpanel" aria-labelledby="tab-soeum" tabindex="0" hidden>
+      <div class="p-banner">
+        <span class="p-watermark" aria-hidden="true">少陰</span>
+        <p class="p-tag">사상체질 · 소음인</p>
+        <h2 class="p-name">소음인 <span>少陰人</span></h2>
+        <p class="p-lead">샘물처럼 차분하고 꼼꼼한, 몸이 서늘한 체질</p>
+      </div>
+      <p class="p-intro">소음인은 세심하고 예의 바르며 맡은 일을 꼼꼼히 해내요. 다만 몸이 차고 소화력이 약한 편이라 배와 아랫배를 따뜻하게 하고, 찬 음식과 무리한 다이어트를 피하며, 따뜻하고 부드러운 식사를 챙기는 것이 가장 중요합니다.</p>
+
+      <h3 class="sec-title">한눈에 보는 소음인</h3>
+      <div class="feature-grid">
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 8.5v6M12 10.5l-4 2.5M12 10.5l4 2.5M12 14.5l-3 6M12 14.5l3 6"/></svg></span>
+            <span class="f-label">체형</span>
+          </div>
+          <p class="f-text">몸집은 작지만 엉덩이와 다리는 다부진 편이에요. 어깨선이 좁아 아담해 보이고, 피부가 하얗고 연약해 보이는 경우가 많아요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10.2h.01M15.5 10.2h.01M8.6 14.8c1 .9 2.1 1.4 3.4 1.4s2.4-.5 3.4-1.4"/></svg></span>
+            <span class="f-label">얼굴</span>
+          </div>
+          <p class="f-text">얼굴이 가늘고 작으며 눈·코·입이 작게 모여 있어요. 눈꼬리가 살짝 처지고 턱선이 부드러워 온화한 인상이에요.</p>
+        </div>
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.7 12 20 12 20z"/></svg></span>
+            <span class="f-label">성격</span>
+          </div>
+          <p class="f-text">내향적이고 사색을 좋아하며 꼼꼼하고 착실해요. 어른을 공경하고 아랫사람을 잘 챙기지만, 다소 소극적이고 체력이 약한 편이에요.</p>
+        </div>
+      </div>
+
+      <h3 class="sec-title">소음인의 식탁</h3>
+      <div class="food-grid">
+        <div class="food-card good">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h4>잘 맞는 음식</h4>
+          </div>
+          <p class="fc-sub">몸을 따뜻하게 데워 주는 음식이 잘 맞아요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 콩</span><p class="fg-items">쌀 · 현미 · 찹쌀 · 차조 · 옥수수 · 감자 · 고구마 · 흰콩</p></div>
+          <div class="food-group"><span class="fg-label">채소 · 해조</span><p class="fg-items">푸른 상추 · 양배추 · 시금치 · 파 · 양파 · 생강 · 마늘 · 고추 · 취나물 · 무 · 연근 · 우엉 · 미역 · 김 · 다시마</p></div>
+          <div class="food-group"><span class="fg-label">고기 · 생선</span><p class="fg-items">닭고기 · 소고기 · 양고기 · 염소고기 · 보통 생선</p></div>
+          <div class="food-group"><span class="fg-label">과일 · 약재</span><p class="fg-items">사과 · 귤 · 오렌지 · 토마토 · 복숭아 · 대추 · 인삼 · 녹용 · 꿀 · 참기름</p></div>
+        </div>
+        <div class="food-card limit">
+          <div class="fc-head">
+            <span class="fc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12h11"/></svg></span>
+            <h4>줄이거나 피하면 좋은 음식</h4>
+          </div>
+          <p class="fc-sub">몸을 차게 하거나 소화를 힘들게 하는 음식이에요</p>
+          <div class="food-group"><span class="fg-label">곡식 · 콩</span><p class="fg-items">보리 · 팥 · 흰 밀가루 · 메밀 · 수수 · 검은콩 · 녹두 · 율무 · 땅콩 · 들깨</p></div>
+          <div class="food-group"><span class="fg-label">채소</span><p class="fg-items">배추 · 케일 · 미나리 · 셀러리 · 도라지 · 더덕 · 당근 · 오이 · 참외 · 수박 · 멜론</p></div>
+          <div class="food-group"><span class="fg-label">고기 · 해산물</span><p class="fg-items">돼지고기 · 조개 · 새우 · 게 · 굴 · 오징어 · 낙지 · 갈치 · 고등어 · 청어</p></div>
+          <div class="food-group"><span class="fg-label">과일 · 찬 것</span><p class="fg-items">감 · 포도 · 밤 · 잣 · 배 · 바나나 · 찬 음식 · 얼음 · 맥주</p></div>
+        </div>
+      </div>
+      <p class="food-note">음식 목록은 전통 체질 음식표를 바탕으로 손님께 이해하기 쉽게 묶어 다시 정리한 것입니다. 체질 음식표는 학파와 시대에 따라 조금씩 다를 수 있어요.</p>
+
+      <h3 class="sec-title">생활 · 보양 팁</h3>
+      <ol class="tip-list">
+        <li class="tip"><span class="num">1</span><p>몸이 차고 소화력이 약한 편이에요. 배와 아랫배를 따뜻하게 하고, 찬 음식·얼음·맥주는 피해 주세요.</p></li>
+        <li class="tip"><span class="num">2</span><p>끼니를 거르지 말고 조금씩 자주, 따뜻하게 드세요. 무리한 다이어트와 공복은 금물이에요.</p></li>
+        <li class="tip"><span class="num">3</span><p>위가 약해 더부룩함이나 소화 불편이 잦다면 잘 씹고, 식후에 가볍게 걸어 주세요. 족욕·온수 목욕도 좋아요.</p></li>
+        <li class="tip"><span class="num">4</span><p>에너지가 낮고 체력이 약한 편이라, 가벼운 산책과 스트레칭으로 몸을 천천히 깨워 주세요. 수면은 넉넉히!</p></li>
+        <li class="tip"><span class="num">5</span><p>추위를 많이 타고 수족냉증이 오기 쉬워요. 목·배·발을 따뜻하게 하고, 아침에 따뜻한 물 한 잔으로 하루를 여세요.</p></li>
+      </ol>
+      <div class="rx-strip">
+        <span class="rx-label">자주 함께해 온 약재</span>
+        <p>인삼 · 약쑥 · 후박 등이 예로부터 소음인에게 자주 쓰여 온 약재예요. 약재는 반드시 한의사 진단과 처방을 거쳐 드세요.</p>
+      </div>
+
+      <details class="sub8">
+        <summary>
+          <span class="sum-txt">
+            <span class="sum-title">팔상체질(8체질)로 더 들여다보기</span>
+            <span class="sum-sub">같은 소음인 안의 두 갈래 — 수음인 · 수양인</span>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sub8-body">
+          <p class="sub8-intro">사상체질이 네 뿌리라면, 팔상체질은 장부의 기운이 과한 쪽(실)과 부족한 쪽(허)을 함께 살펴 뿌리마다 두 갈래로 나눈 것이에요. 같은 소음인이라도 식성과 몸의 균형이 조금씩 달라요.</p>
+          <div class="e8-grid">
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">소음인 Ⅰ형</span><span class="e8-name">수음인</span></div>
+              <p class="e8-line">위가 약한 쪽 — 위를 채워 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">감자 · 옥수수 · 누룽지 · 시금치 · 상추 · 닭고기 · 염소고기 · 참기름 · 파 · 생강 · 마늘 · 겨자 · 후추 · 계피 · 카레 · 토마토 · 사과 · 귤 · 벌꿀 · 인삼</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">보리 · 팥 · 오이 · 돼지고기 · 달걀흰자 · 생굴 · 게 · 새우 · 바나나 · 맥주 · 얼음 · 찬 음식</p></div>
+            </div>
+            <div class="e8-card">
+              <div class="e8-top"><span class="e8-num">소음인 Ⅱ형</span><span class="e8-name">수양인</span></div>
+              <p class="e8-line">비위가 약하고 신장 쪽 기운이 강한 쪽 — 신장을 덜어 주는 결</p>
+              <div class="e8-row"><span class="e8-k good">잘 맞는 음식</span><p class="e8-v">찹쌀 · 감자 · 옥수수 · 미역 · 김 · 닭고기 · 염소고기 · 소고기 · 참기름 · 상추 · 파 · 생강 · 마늘 · 겨자 · 후추 · 계피 · 카레 · 토마토 · 귤 · 오렌지 · 사과 · 복숭아 · 벌꿀 · 인삼</p></div>
+              <div class="e8-row"><span class="e8-k bad">조심할 음식</span><p class="e8-v">보리 · 팥 · 오이 · 돼지고기 · 달걀흰자 · 생굴 · 게 · 새우 · 참외 · 바나나 · 맥주 · 얼음</p></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="cta">
+        <p class="cta-kicker">경동건강원 보약 상담</p>
+        <p class="cta-title">소음인에 맞는 보약, 함께 살펴 드려요</p>
+        <p class="cta-text">같은 보약도 체질에 따라 약재의 배합이 달라집니다. 몸이 불편한 곳이 있거나 보약을 생각 중이시라면 편하게 문의해 주세요. 3대를 이은 부평종합시장 경동건강원이 정성껏 답해 드립니다.</p>
+        <div class="cta-btns">
+          <a class="btn-tel" href="tel:01045659996"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5v3a1.5 1.5 0 0 1-1.7 1.5C10.8 19.2 4.8 13.2 4 5.7A1.5 1.5 0 0 1 5.5 4z"/></svg>전화 상담 · 010-4565-9996</a>
+          <a class="btn-kakao" href="https://pf.kakao.com/_jTFEG/chat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3 5.2l-.7 3 3.2-1.7c.8.2 1.6.3 2.5.3 4.4 0 8-2.9 8-6.4s-3.6-6.8-8-6.8z"/></svg>카톡 상담 바로가기</a>
+        </div>
+        <p class="cta-foot"><span>부평종합시장 안</span><span>인천 부평구 부흥로316번길 38-9</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 공통 안내 ================= -->
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 class="guide-title" id="guide-title">체질은 어떻게 가늠할까요?</h2>
+      <p class="guide-lead">타고난 얼굴과 골격, 평소 성격과 기질에는 체질의 결이 고스란히 배어 있어요. 아래 세 가지를 함께 살펴보면 내 체질이 어느 쪽에 가까운지 가늠해 볼 수 있습니다.</p>
+
+      <div class="g-grid">
+        <div class="g-card">
+          <div class="g-head">
+            <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 8.5v6M12 10.5l-4 2.5M12 10.5l4 2.5M12 14.5l-3 6M12 14.5l3 6"/></svg></span>
+            <h3>체형 · 골격</h3>
+          </div>
+          <p>어깨와 가슴이 발달한 편인지, 엉덩이와 다리가 다부진 편인지, 허리와 배의 결은 어떤지 살펴요. 타고난 골격은 운동으로 바꾸기 어렵습니다.</p>
+        </div>
+        <div class="g-card">
+          <div class="g-head">
+            <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 10.2h.01M15.5 10.2h.01M8.6 14.8c1 .9 2.1 1.4 3.4 1.4s2.4-.5 3.4-1.4"/></svg></span>
+            <h3>얼굴 생김새</h3>
+          </div>
+          <p>얼굴의 크기와 턱선, 이마와 눈·코·입의 크기, 전체적인 인상에서 타고난 결이 드러나요. 사진보다 거울 앞에서 편안히 살펴보세요.</p>
+        </div>
+        <div class="g-card">
+          <div class="g-head">
+            <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.7 12 20 12 20z"/></svg></span>
+            <h3>성격 · 기질</h3>
+          </div>
+          <p>평소 기운이 위로 오르는지 아래로 가라앉는지, 마음을 쓰는 방식과 사람을 대하는 태도를 떠올려 보세요. 나에게 가장 편한 방식이 체질의 결입니다.</p>
+        </div>
+      </div>
+
+      <div class="g-note">
+        <strong>체질은 잘 바뀌지 않아요.</strong> 타고난 골격과 체질은 후천적으로 바뀌지 않는 본성이라 해요. 운동과 생활 습관으로 부족한 곳을 보완해 다른 체질처럼 보일 수는 있지만, 정확한 체질은 한의원에서 맥진·부위별 냉열·증상·설문을 함께 살펴 정하는 것이 가장 좋습니다.
+      </div>
+    </section>
+
+    <section class="ethics" aria-labelledby="ethics-title">
+      <h2 id="ethics-title">꼭 알아 두세요</h2>
+      <p>전통 체질론을 바탕으로 한 참고용 건강 안내이며, 의학적 진단·치료를 대신하지 않습니다. 체질에 맞는 보약 상담은 경동건강원에 문의해 주세요.</p>
+      <p>이 페이지의 체질 이야기와 음식·약재 목록은 사상의학·팔상의학 계열의 전통 자료를 손님께 이해하기 쉽게 다시 풀어 쓴 것으로, 학파와 시대에 따라 내용이 조금씩 다를 수 있어요. 질환이 있거나 약을 복용 중이시라면 반드시 의료진·한의사와 상담해 주세요.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <p class="foot-brand">경동건강원</p>
+  <p class="foot-sub">3대를 이은 45년 전통 · 부평종합시장 탕제원</p>
+  <p class="foot-addr">인천 부평구 부흥로316번길 38-9 (부평종합시장 안)</p>
+  <p class="foot-tel"><a href="tel:01045659996">010-4565-9996</a></p>
+  <div class="foot-actions">
+    <a class="ghost" href="index.html">홈으로 돌아가기</a>
+    <a class="ghost" href="https://pf.kakao.com/_jTFEG/chat" target="_blank" rel="noopener noreferrer">카톡 상담</a>
+    <a class="ghost" href="https://snkim.co.kr/sasang.php" target="_blank" rel="noopener noreferrer">사상체질 보기</a>
+  </div>
+  <p class="foot-note">전통 체질론을 바탕으로 한 참고용 건강 안내이며, 의학적 진단·치료를 대신하지 않습니다.<br>체질에 맞는 보약 상담은 경동건강원에 문의해 주세요.</p>
+</footer>
+
+<div class="quickbar" aria-label="빠른 상담">
+  <a class="qb-tel" href="tel:01045659996"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5v3a1.5 1.5 0 0 1-1.7 1.5C10.8 19.2 4.8 13.2 4 5.7A1.5 1.5 0 0 1 5.5 4z"/></svg>전화 상담</a>
+  <a class="qb-kakao" href="https://pf.kakao.com/_jTFEG/chat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3 5.2l-.7 3 3.2-1.7c.8.2 1.6.3 2.5.3 4.4 0 8-2.9 8-6.4s-3.6-6.8-8-6.8z"/></svg>카톡 상담</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var ids = tabs.map(function (t) { return t.getAttribute('data-id'); });
+
+  function activate(id, opts) {
+    if (ids.indexOf(id) < 0) return;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-id') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      if (p.id === 'panel-' + id) { p.hidden = false; } else { p.hidden = true; }
+    });
+    if (opts && opts.focus) {
+      var el = document.getElementById('tab-' + id);
+      if (el) el.focus();
+    }
+    if (opts && opts.hash && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) { }
+    }
+    if (opts && opts.scroll) {
+      var bar = document.querySelector('.tabbar');
+      if (bar && bar.getBoundingClientRect().top < 0) {
+        bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      activate(t.getAttribute('data-id'), { hash: true });
+    });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        activate(tabs[next].getAttribute('data-id'), { focus: true, hash: true });
+      }
+    });
+  });
+
+  function fromHash() {
+    var h = (location.hash || '').replace('#', '');
+    if (ids.indexOf(h) >= 0) activate(h);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

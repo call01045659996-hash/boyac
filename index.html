@@ -1610,7 +1610,7 @@ body[data-view="inside"] #inside .pano-frame{
 }
 #inside .edge-bottom{
   bottom:max(10px, env(safe-area-inset-bottom)) !important;
-  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
 }
 #inside .edge-nav-bar .nav-pill,
 #inside .edge-nav-bar .pin,
@@ -2170,6 +2170,38 @@ body.is-inside #inside .pano-frame{
   z-index:9 !important;
 }
 
+/* === v67: 체질 안내 링크 추가 — 하단 메뉴 3등분(체질 안내 · 사상체질 보기 · 찾아오기) === */
+#inside .edge-bottom .nav-pill{
+  padding:0 6px !important;
+  font-size:13.5px !important;
+  gap:4px !important;
+  letter-spacing:-0.03em !important;
+}
+#inside .edge-bottom .nav-pill svg{
+  width:16px !important;
+  height:16px !important;
+  flex:0 0 16px !important;
+}
+#inside .edge-bottom #btnChejil svg{
+  color:#f0c96f !important;
+  width:17px !important;
+  height:17px !important;
+  flex:0 0 17px !important;
+}
+#inside .edge-bottom .nav-pill:nth-child(3)::after{ animation-delay:2.4s !important; }
+@media (max-width:400px){
+  #inside .edge-bottom .nav-pill{ font-size:12px !important; padding:0 3px !important; gap:3px !important; }
+  #inside .edge-bottom .nav-pill svg{ width:14px !important; height:14px !important; flex:0 0 14px !important; }
+  #inside .edge-bottom #btnChejil svg{ width:15px !important; height:15px !important; flex:0 0 15px !important; }
+}
+@media (max-width:340px){
+  #inside .edge-bottom .nav-pill{ font-size:10.8px !important; letter-spacing:-0.04em !important; padding:0 2px !important; gap:2px !important; }
+  #inside .edge-bottom .nav-pill svg{ width:12px !important; height:12px !important; flex:0 0 12px !important; }
+}
+@media (min-width:768px){
+  #inside .edge-bottom .nav-pill{ padding:0 10px !important; font-size:15.5px !important; gap:6px !important; letter-spacing:-0.01em !important; }
+  #inside .edge-bottom .nav-pill svg{ width:18px !important; height:18px !important; flex:0 0 18px !important; }
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2199,7 +2231,8 @@ body.is-inside #inside .pano-frame{
           </a>
         </nav>
         <nav class="edge-nav-bar edge-bottom" aria-label="하단 메뉴">
-          <a href="https://snkim.co.kr/sasang.php" target="_blank" rel="noopener noreferrer" class="nav-pill nav-center" id="btnSasang" style="text-decoration:none;" aria-label="사상체질 보기 바로가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;flex:0 0 18px;color:#ffd982;"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/></svg><span class="nav-label">사상체질 보기</span></a>
+          <a href="chejil.html" class="nav-pill nav-center" id="btnChejil" style="text-decoration:none;" aria-label="경동건강원 체질 안내 페이지 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c-3.4 1.9-5.8 5-5.8 8.6a5.8 5.8 0 0 0 11.6 0c0-3.6-2.4-6.7-5.8-8.6z"/><path d="M12 12.2v8.2"/></svg><span class="nav-label">체질 안내</span></a>
+          <a href="https://snkim.co.kr/sasang.php" target="_blank" rel="noopener noreferrer" class="nav-pill" id="btnSasang" style="text-decoration:none;" aria-label="사상체질 보기 바로가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;flex:0 0 18px;color:#ffd982;"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/></svg><span class="nav-label">사상체질 보기</span></a>
           <button type="button" class="nav-pill pin" data-id="visit" aria-label="찾아오기 — 주소와 전화 문의">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4" fill="currentColor" stroke="none"/></svg>
             <span class="nav-label">찾아오기</span>
